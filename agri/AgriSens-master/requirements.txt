@@ -1,0 +1,14 @@
+flask
+numpy
+pandas
+scikit-learn
+tensorflow
+keras
+opencv-python
+matplotlib
+seaborn
+streamlit
+Pillow
+requests
+joblib
+pickle-mixin

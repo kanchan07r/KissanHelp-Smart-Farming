@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fertilizer Recommendation | Smart Farming</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f5f8f2; color: #243326; }
+    header { background: #246b35; color: white; padding: 24px 5%; }
+    header h1 { margin: 0 0 8px; font-size: 28px; }
+    header p { margin: 0; opacity: .92; }
+    main { max-width: 1150px; margin: 28px auto; padding: 0 18px 40px; }
+    .toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
+    .toolbar input { flex: 1; min-width: 220px; padding: 12px 14px; border: 1px solid #cbd8c9; border-radius: 8px; font-size: 15px; }
+    .cart-count { background: #e2f1e3; color: #246b35; padding: 11px 15px; border-radius: 8px; font-weight: bold; }
+    .note { background: #fff8df; border-left: 4px solid #e4b83f; padding: 12px 14px; border-radius: 5px; font-size: 13px; line-height: 1.5; margin-bottom: 18px; }
+    .table-wrap { overflow-x: auto; background: white; border-radius: 12px; box-shadow: 0 3px 15px #1b3b1b12; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #edf1eb; }
+    th { background: #eaf3e8; color: #285c32; font-size: 14px; }
+    tbody tr:hover { background: #fbfdf9; }
+    .fert-name { font-weight: 600; }
+    .old-price { color: #788078; text-decoration: line-through; }
+    .sale-price { color: #187638; font-weight: 700; }
+    .discount { display: inline-block; margin-left: 6px; color: #187638; background: #e6f5e8; padding: 3px 6px; border-radius: 4px; font-size: 11px; }
+    .actions { display: flex; gap: 8px; }
+    button { border: 0; border-radius: 6px; padding: 9px 12px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+    .buy { background: #246b35; color: white; }
+    .cart { background: #e7f0e6; color: #246b35; }
+    button:hover { filter: brightness(.94); }
+    #empty { display: none; padding: 24px; text-align: center; color: #687268; }
+    footer { text-align: center; padding: 18px; color: #758075; font-size: 12px; }
+    @media (max-width: 600px) { header h1 { font-size: 23px; } th, td { padding: 11px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌾 Fertilizer Recommendation</h1>
+    <p>Explore fertilizers and compare the market price with our discounted price.</p>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <input id="searchBox" type="search" placeholder="Search fertilizer by name..." aria-label="Search fertilizers">
+      <div class="cart-count">🛒 Cart: <span id="cartCount">0</span> items</div>
+    </div>
+
+    <div class="note">
+      <strong>Pricing note:</strong> The market prices below are illustrative sample prices in INR, not live verified market quotations.
+      The displayed offer price is calculated at 10% below each sample market price. Confirm actual supplier prices before publishing.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Fertilizer Name</th>
+            <th>Market Price (₹)</th>
+            <th>Our Price (10% Off)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="fertilizerRows"></tbody>
+      </table>
+      <div id="empty">No fertilizers match your search.</div>
+    </div>
+  </main>
+  <footer>Smart Farming Platform · Prices shown are sample estimates</footer>
+
+  <script>
+    // Sample reference prices in INR. Replace these with verified supplier/market prices.
+    const fertilizers = [
+      ["Urea (45 kg)", 266.50], ["DAP (50 kg)", 1350], ["MOP / Potash (50 kg)", 1700],
+      ["NPK 10:26:26 (50 kg)", 1750], ["NPK 12:32:16 (50 kg)", 1800], ["NPK 20:20:0:13 (50 kg)", 1450],
+      ["NPK 19:19:19 (25 kg)", 2100], ["NPK 00:52:34 (25 kg)", 3200], ["NPK 13:00:45 (25 kg)", 2600],
+      ["SSP (50 kg)", 500], ["Ammonium Sulphate (50 kg)", 750], ["Calcium Ammonium Nitrate (50 kg)", 950],
+      ["Zinc Sulphate 21% (10 kg)", 850], ["Zinc Sulphate 33% (10 kg)", 1100], ["Ferrous Sulphate (10 kg)", 650],
+      ["Magnesium Sulphate (25 kg)", 950], ["Boron  borax (1 kg)", 180], ["Boron 20% (1 kg)", 320],
+      ["Calcium Nitrate (25 kg)", 1450], ["Potassium Nitrate (25 kg)", 2800], ["SOP / Sulphate of Potash (25 kg)", 1900],
+      ["Mono Ammonium Phosphate - MAP (25 kg)", 2200], ["Mono Potassium Phosphate - MKP (25 kg)", 3000],
+      ["Ammonium Chloride (50 kg)", 900], ["Rock Phosphate (50 kg)", 650], ["Neem Coated Urea (45 kg)", 270],
+      ["Water Soluble NPK 19:19:19 (1 kg)", 180], ["Water Soluble NPK 00:00:50 (1 kg)", 210],
+      ["Water Soluble NPK 13:40:13 (1 kg)", 230], ["Water Soluble NPK 00:60:20 (1 kg)", 240],
+      ["Humic Acid (1 kg)", 250], ["Fulvic Acid (1 kg)", 300], ["Seaweed Extract (1 L)", 450],
+      ["Amino Acid Fertilizer (1 L)", 380], ["Liquid Calcium (1 L)", 320], ["Liquid Boron (1 L)", 290],
+      ["Micronutrient Mixture (5 kg)", 550], ["Multi Micronutrient (1 kg)", 220], ["Biofertilizer - Rhizobium (1 kg)", 160],
+      ["Biofertilizer - Azotobacter (1 kg)", 170], ["Biofertilizer - Azospirillum (1 kg)", 175],
+      ["Phosphate Solubilizing Bacteria (1 kg)", 180], ["Potash Mobilizing Bacteria (1 kg)", 190],
+      ["Vermicompost (25 kg)", 350], ["Organic Compost (40 kg)", 420], ["Neem Cake (25 kg)", 700],
+      ["Bone Meal (5 kg)", 300], ["Mustard Cake (25 kg)", 850], ["Gypsum (50 kg)", 400],
+      ["Sulphur Bentonite (5 kg)", 450], ["Elemental Sulphur (25 kg)", 900], ["Trichoderma Biofungicide (1 kg)", 260]
+    ];
+
+    const rows = document.getElementById("fertilizerRows");
+    const searchBox = document.getElementById("searchBox");
+    let cartCount = 0;
+
+    function formatPrice(value) {
+      return value.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderRows(query = "") {
+      rows.innerHTML = "";
+      const filtered = fertilizers.filter(item => item[0].toLowerCase().includes(query.toLowerCase()));
+      document.getElementById("empty").style.display = filtered.length ? "none" : "block";
+
+      filtered.forEach((item, index) => {
+        const marketPrice = item[1];
+        const discountedPrice = marketPrice * 0.90;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td class="fert-name"></td>
+          <td class="old-price">₹${formatPrice(marketPrice)}</td>
+          <td><span class="sale-price">₹${formatPrice(discountedPrice)}</span><span class="discount">10% OFF</span></td>
+          <td><div class="actions">
+            <button class="buy" type="button">Buy Now</button>
+            <button class="cart" type="button">Add to Cart</button>
+          </div></td>`;
+        tr.querySelector(".fert-name").textContent = item[0];
+        tr.querySelector(".buy").addEventListener("click", () => {
+          alert("You selected: " + item[0] + "\\nOffer price: ₹" + formatPrice(discountedPrice) +
+            "\\n\\nConnect this button to your checkout/payment page to accept real orders.");
+        });
+        tr.querySelector(".cart").addEventListener("click", () => {
+          cartCount++;
+          document.getElementById("cartCount").textContent = cartCount;
+          alert(item[0] + " added to cart.");
+        });
+        rows.appendChild(tr);
+      });
+    }
+
+    searchBox.addEventListener("input", event => renderRows(event.target.value));
+    renderRows();
+  </script>
+</body>
+</html>

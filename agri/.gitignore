@@ -1,0 +1,23 @@
+# Virtual Environments & Python Cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Secrets & Local Environment Variables
+.env
+*credentials*.json
+*secret*.json
+
+# Large Training Datasets & Archives
+Dataset1/
+dataset/
+*.zip
+*.tar.gz
+
+# OS & VS Code Local Settings
+.DS_Store
+Thumbs.db
+.vscode/

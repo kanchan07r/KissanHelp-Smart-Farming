@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Prices - AgriSens</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4f0;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d6a4f, #52b788);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 { font-size: 1.8rem; }
+        header p  { font-size: 0.9rem; opacity: 0.85; }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input, .search-bar select {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .search-bar button {
+            padding: 10px 25px;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .search-bar button:hover { background: #1b4332; }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #52b788;
+        }
+
+        .stat-card h3 { font-size: 1.6rem; color: #2d6a4f; }
+        .stat-card p  { font-size: 0.85rem; color: #666; margin-top: 5px; }
+
+        /* Table */
+        .table-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .table-card h2 {
+            padding: 18px 25px;
+            background: #2d6a4f;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8f9fa;
+        }
+
+        thead th {
+            padding: 13px 18px;
+            text-align: left;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #555;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.15s;
+        }
+
+        tbody tr:hover { background: #f6fff8; }
+
+        tbody td {
+            padding: 13px 18px;
+            font-size: 0.95rem;
+        }
+
+        .crop-name {
+            font-weight: 600;
+            text-transform: capitalize;
+            color: #1b4332;
+        }
+
+        .price { font-weight: 700; color: #333; }
+
+        .trend-up   { color: #2d9d3a; font-weight: 600; }
+        .trend-down { color: #d62839; font-weight: 600; }
+        .trend-flat { color: #888;    font-weight: 600; }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .badge-market {
+            background: #e8f5e9;
+            color: #2d6a4f;
+        }
+
+        /* Loading / Error */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 1rem;
+        }
+
+        .error-msg {
+            text-align: center;
+            padding: 30px;
+            color: #d62839;
+        }
+
+        /* Last updated */
+        .last-updated {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>🛒 Market Price Dashboard</h1>
+        <p>Live vegetable & crop prices from Agmarknet mandis across India</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" id="searchInput"
+               placeholder="🔍 Search crop (e.g. Tomato, Rice...)"
+               oninput="filterTable()">
+        <select id="trendFilter" onchange="filterTable()">
+            <option value="all">All Trends</option>
+            <option value="up">📈 Rising</option>
+            <option value="down">📉 Falling</option>
+        </select>
+        <button onclick="loadPrices()">🔄 Refresh Prices</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3 id="totalCrops">--</h3>
+            <p>Total Crops Tracked</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="risingCount">--</h3>
+            <p>📈 Rising Prices</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="fallingCount">--</h3>
+            <p>📉 Falling Prices</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="avgPrice">--</h3>
+            <p>Avg Modal Price (₹)</p>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+        <h2>📊 Current Mandi Prices</h2>
+        <div id="tableContainer">
+            <div class="loading">⏳ Loading prices...</div>
+        </div>
+    </div>
+
+    <p class="last-updated" id="lastUpdated"></p>
+</div>
+
+<script>
+    let allData = [];
+
+    async function loadPrices() {
+        document.getElementById('tableContainer').innerHTML =
+            '<div class="loading">⏳ Fetching latest prices...</div>';
+
+        try {
+            const res = await fetch('/api/market_prices');
+            const data = await res.json();
+
+            if (data.error) throw new Error(data.error);
+
+            allData = data;
+            renderTable(data);
+            updateStats(data);
+
+            document.getElementById('lastUpdated').textContent =
+                `Last updated: ${new Date().toLocaleString('en-IN')}`;
+
+        } catch (err) {
+            document.getElementById('tableContainer').innerHTML =
+                `<div class="error-msg">❌ Failed to load prices: ${err.message}</div>`;
+        }
+    }
+
+    function renderTable(data) {
+        if (!data.length) {
+            document.getElementById('tableContainer').innerHTML =
+                '<div class="loading">No data available.</div>';
+            return;
+        }
+
+        let rows = data.map(item => {
+            const trend = item.trend || '0.0%';
+            const trendClass = trend.startsWith('+') ? 'trend-up'

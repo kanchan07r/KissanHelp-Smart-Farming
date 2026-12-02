@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KissanHelp — Smart Farming &amp; Market Intelligence</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div id="analyzeModal" style="display: none;"></div>
+
+    <!-- Navbar Section Starts -->
+    <header class="header">
+      <div class="logo" style="display: inline-flex; flex-direction: row; align-items: center; gap: 12px;">
+        <button
+          type="button"
+          id="openSidebarBtn"
+          aria-label="Open Features Sidebar"
+          style="
+            background: rgba(0, 0, 0, 0.14);
+            color: #111;
+            border: 1px solid rgba(0, 0, 0, 0.22);
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin: 0;
+          "
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1>KissanHelp</h1>
+      </div>
+
+      <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#footer">Contact</a>
+        <a href="#market">Market</a>
+        <a href="farm-ndvi.html">🛰️ My Field</a>
+        <a href="fertilizer-recommendation.html">🏪 Shop</a>
+        <a href="explore/index.html" class="btn">EXPLORE NOW</a>
+
+        <div class="settings-wrapper">
+          <button type="button" class="settings-btn" onclick="toggleSettings()">⚙️ Settings</button>
+          <div class="settings-dropdown" id="settingsDropdown">
+            <p class="settings-title">🌐 Language</p>
+            <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">
+              🇬🇧 English
+            </button>
+            <button type="button" class="lang-btn" id="btn-hi" onclick="setLang('hi')">
+              🇮🇳 Hindi
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="fas fa-bars" id="menu-btn"></div>
+    </header>
+    <!-- Navbar Section Ends -->
+
+    <!-- Features Sidebar Backdrop & Drawer -->
+    <div
+      id="featureSidebarBackdrop"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: transparent;
+        z-index: 1998;
+      "
+    ></div>
+
+    <aside
+      id="featureSidebar"
+      style="
+        position: fixed;
+        top: 0;
+        left: -290px;
+        width: 280px;
+        height: 100vh;
+        background: rgba(18, 38, 28, 0.55);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-right: 1px solid rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        z-index: 1999;
+        padding: 20px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        overflow-y: auto;
+        transition: left 0.25s ease;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.18);
+        font-size: 15px;
+      "
+    >
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding-bottom: 12px;
+          margin-bottom: 6px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        "
+      >
+        <span style="font-weight: 700; font-size: 17px; color: #65d65c;">Features</span>
+        <button
+          type="button"
+          id="closeSidebarBtn"
+          aria-label="Close Sidebar"
+          style="
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+          "
+        >
+          &times;
+        </button>
+      </div>
+
+      <a
+        href="farm-ndvi.html"
+        style="color: #86efac; font-weight: 700; text-decoration: none; padding: 10px 12px; border-radius: 8px;"
+        >🛰️ मेरे खेत की सेहत (Farm NDVI)</a
+      >
+      <a
+        href="https://cropreccomendation-egxuk682vfyov9envvu3wu.streamlit.app/"
+        style="color: #e2e8f0; text-decoration: none; padding: 10px 12px; border-radius: 8px;"
+        >Crop Recommendations</a
+      >
+      <a
+        href="https://kissanapp-diasease-fjzs9hkpjqxhsnjyxhzrgt.streamlit.app"
+        style="color: #e2e8f0; text-decoration: none; padding: 10px 12px; border-radius: 8px;"
+        >Identify Plant Diseases</a
+      >
+      <a
+        href="weather-forecast/index.html"
+        style="color: #e2e8f0; text-decoration: none; padding: 10px 12px; border-radius: 8px;"
+        >Today's Weather Forecast</a
+      >
+      <a
+        href="developing-phase/index.html"
+        style="color: #e2e8f0; text-decoration: none; padding: 10px 12px; border-radius: 8px;"
+        >Fertilizer Recommendation</a
+      >
+      <a
+        href="developing-phase/index.html"
+        style="color: #e2e8f0; text-decoration: none; padding: 10px 12px; border-radius: 8px;"
+        >Cattle Monitoring</a
+      >
+      <a
+        href="crops_by_season.html"
+        style="color: #e2e8f0; text-decoration: none; padding: 10px 12px; border-radius: 8px;"
+        >Smart Farming Guidance</a
+      >
+      <a
+        href="fertilizer-recommendation.html"
+        style="color: #e2e8f0; text-decoration: none; padding: 10px 12px; border-radius: 8px;"
+        >Fertilizer Shop</a
+      >
+      <a
+        href="#expense-tracker"
+        id="openExpenseTrackerLink"
+        style="color: #e2e8f0; text-decoration: none; padding: 10px 12px; border-radius: 8px;"
+        >Expense Tracker</a
+      >
+    </aside>
+
+    <!-- Home Section Starts -->
+    <section class="home" id="home">
+      <video
+        class="home-bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+      >
+        <source src="vids/backgorund.mp4" type="video/mp4" />
+      </video>
+      <div class="home-video-overlay" aria-hidden="true"></div>
+
+      <div class="content">
+        <h1>YOUR SMART FARMING ASSISTANT</h1>
+        <p>Smart Crops, Smart Choices with KissanHelp!</p>
+        <a
+          href="crops_by_season.html"
+          class="home-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Smart Farming guide</a
+        >
+      </div>
+    </section>
+    <!-- Home Section Ends -->
+
+    <!-- Satellite Crop Health & NDVI Explorer (All-India Live Sentinel-2) -->
+    <section class="farm-wx-board" id="satellite-ndvi" style="margin-top: 2.2rem;">
+      <div class="farm-wx-topbar" style="position: relative; z-index: 50;">
+        <div>
+          <h2 class="farm-wx-heading">🛰️ Satellite Crop Health &amp; NDVI Explorer</h2>
+          <p class="farm-wx-sub">All-India live Sentinel-2 vegetation index, geographical map &amp; field stress zones</p>
+        </div>
+
+        <div class="farm-wx-search" style="position: relative; z-index: 60; gap: 8px; flex-wrap: wrap;">
+          <input
+            type="text"
+            id="ndviLocationInput"
+            autocomplete="off"
+            placeholder="Search any Indian location (e.g., Shimla, Mohali, Nashik)..."
+            value="Mohali, Punjab, India"
+            oninput="handleNdviSuggest()"
+            onkeydown="if (event.key === 'Enter') { hideNdviSuggestions(); fetchIndiaNdvi(); }"
+            style="flex: 1; padding: 0.75rem 1.1rem; border-radius: 0.75rem; border: 1.5px solid #cbd5e1; background: #fff; font-size: 1.3rem; min-width: 180px;"
+          />
+          <button type="button" id="ndviSearchBtn" onclick="hideNdviSuggestions(); fetchIndiaNdvi();" title="Fetch Live Sentinel-2 NDVI">
+            <i class="fas fa-satellite"></i>
+          </button>
+          <a
+            href="farm-ndvi.html"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              padding: 0.78rem 1.2rem;
+              border-radius: 0.75rem;
+              background: #15803d;
+              color: #ffffff;
+              font-weight: 700;
+              font-size: 1.3rem;
+              text-decoration: none;
+              white-space: nowrap;
+            "
+          >
+            🌾 मेरे खेत की जांच
+          </a>
+
+          <div
+            id="ndviSuggestBox"
+            style="
+              display: none;
+              position: absolute;
+              top: calc(100% + 6px);
+              left: 0;
+              min-width: 320px;
+              max-width: 440px;
+              max-height: 240px;
+              overflow-y: auto;
+              background: #ffffff;
+              border: 1px solid #cbd5e1;
+              border-radius: 10px;
+              box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+              z-index: 9999;
+            "
+          ></div>
+        </div>
+      </div>
+
+      <div class="farm-wx-grid" style="position: relative; z-index: 1;">
+        <!-- Left Card: NDVI Score & Health Status -->
+        <div class="wx-glass-card">
+          <div class="wx-card-row">
+            <span class="wx-label">Mean NDVI Index</span>
+            <span class="wx-date" id="ndviPassDate">Pass: --</span>
+          </div>
+
+          <div class="wx-main-row" style="margin-top: 10px;">
+            <div class="wx-temp-big" id="ndviScoreVal">--</div>
+            <span
+              id="ndviBadge"
+              style="padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #dcfce7; color: #166534;"
+            >
+              Loading...
+            </span>
+          </div>
+
+          <p id="ndviSummaryTxt" style="margin-top: 10px; font-size: 13px; line-height: 1.5; color: #1e293b;">
+            Searching Sentinel-2 surface reflectance across India...
+          </p>
+        </div>
+
+        <!-- Middle Card: Sector Breakdown, Geographical Image & Action -->
+        <div class="wx-glass-card">
+          <div class="wx-card-row">
+            <span class="wx-label">Field Sector &amp; Geographical View</span>
+            <span class="wx-date" id="ndviCoordsLbl">--</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; align-items: center; margin-top: 10px;">
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span>🌿 Healthy Zone (NDVI &ge; 0.45)</span>
+                  <strong id="ndviHealthyPct">--%</strong>
+                </div>
+                <div style="height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+                  <div id="ndviHealthyBar" style="width: 0%; height: 100%; background: #22c55e;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <span>⚠️ Lower / Stress Patch</span>
+                  <strong id="ndviStressPct">--%</strong>
+                </div>
+                <div style="height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+                  <div id="ndviStressBar" style="width: 0%; height: 100%; background: #f59e0b;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="text-align: center;">
+              <img
+                id="ndviGeoMapImg"
+                alt="Geographical NDVI Map"
+                style="
+                  display: none;
+                  width: 100%;
+                  height: 112px;
+                  object-fit: cover;
+                  border-radius: 10px;
+                  border: 1px solid #cbd5e1;
+                "
+              />
+              <div
+                id="ndviGeoMapPlaceholder"
+                style="
+                  height: 112px;
+                  border-radius: 10px;
+                  border: 1px dashed #94a3b8;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-size: 11.5px;
+                  color: #475569;
+                  padding: 6px;
+                "
+              >
+                Geographical NDVI image loading...
+              </div>
+              <small style="display: block; font-size: 10.5px; color: #475569; margin-top: 3px;">
+                Geo NDVI Snapshot
+              </small>
+            </div>
+          </div>
+
+          <div class="wx-warning-banner" id="ndviActionBox" style="margin-top: 12px;">
+            <span class="wx-warn-icon">🛰️</span>
+            <p id="ndviActionTxt">Enter an Indian city, district, or village to inspect canopy vigor.</p>
+          </div>
+        </div>
+
+        <!-- Right Card: NDVI Scale Legend -->
+        <div class="wx-glass-card wx-forecast-col">
+          <div class="wx-card-row">
+            <span class="wx-label">NDVI Reference Guide</span>
+            <span class="wx-date">Scale</span>
+          </div>
+
+          <div class="wx-days-stack" style="gap: 8px; margin-top: 10px; font-size: 12.5px;">
+            <div class="wx-day-mini" style="padding: 8px 10px;">
+              <div>
+                <strong style="color: #15803d;">0.60 – 0.85+</strong>
+                <div style="color: #475569;">Dense, healthy green crop</div>
+              </div>
+              <span>🟢</span>
+            </div>
+            <div class="wx-day-mini" style="padding: 8px 10px;">
+              <div>
+                <strong style="color: #b45309;">0.35 – 0.59</strong>
+                <div style="color: #475569;">Moderate vigor / early stage</div>
+              </div>
+              <span>🟡</span>
+            </div>
+            <div class="wx-day-mini" style="padding: 8px 10px;">
+              <div>
+                <strong style="color: #b91c1c;">&lt; 0.35</strong>
+                <div style="color: #475569;">Stress, sparse cover, or bare soil</div>
+              </div>
+              <span>🔴</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Farm Weather Glass Dashboard -->
+    <div class="farm-wx-board">
+      <div class="farm-wx-topbar">
+        <div>
+          <h2 class="farm-wx-heading" id="wxHeading">Today's Weather</h2>
+          <p class="farm-wx-sub" id="wxSub">Real-time field weather &amp; irrigation advisory</p>
+        </div>
+
+        <div class="farm-wx-search">
+          <input
+            type="text"
+            id="wxCityInput"
+            placeholder="Search location (e.g., Mohali, Shimla)..."
+            onkeydown="if (event.key === 'Enter') loadFarmWeather()"
+          />
+          <button type="button" onclick="loadFarmWeather()" aria-label="Search weather">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="farm-wx-grid">
+        <!-- Left Card: Today's Weather -->
+        <div class="wx-glass-card">
+          <div class="wx-card-row">
+            <span class="wx-label" id="wxTodayLbl">Today</span>
+            <span class="wx-date" id="wxDateLbl">--</span>
+          </div>
+
+          <div class="wx-loc" id="wxLocLbl">📍 Mohali, Punjab</div>
+
+          <div class="wx-main-row">
+            <div class="wx-temp-big" id="wxTempLbl">--°C</div>
+            <div class="wx-icon-big" id="wxIconLbl">⛅</div>
+          </div>
+
+          <div class="wx-advice-line" id="wxAdviceLbl">
+            Today is a good day for irrigation
+          </div>
+        </div>
+
+        <!-- Middle Card: 6-Metric Weather Information + Warning Banner -->
+        <div class="wx-glass-card">
+          <div class="wx-card-row">
+            <span class="wx-label" id="wxInfoLbl">Weather Information</span>
+            <span class="wx-date" id="wxCondLbl">--</span>
+          </div>
+
+          <div class="wx-metrics-grid">
+            <div class="wx-metric">
+              <span class="wx-m-icon">🌡️</span>
+              <strong id="wxSoilLbl">--°C</strong>
+              <small id="wxSoilTxt">Soil Temp</small>
+            </div>
+            <div class="wx-metric">
+              <span class="wx-m-icon">💨</span>
+              <strong id="wxWindLbl">-- m/s</strong>
+              <small id="wxWindTxt">Wind</small>
+            </div>
+            <div class="wx-metric">
+              <span class="wx-m-icon">🌧️</span>
+              <strong id="wxRainLbl">-- mm</strong>
+              <small id="wxRainTxt">Precipitation</small>
+            </div>
+            <div class="wx-metric">
+              <span class="wx-m-icon">💧</span>
+              <strong id="wxHumLbl">--%</strong>
+              <small id="wxHumTxt">Humidity</small>
+            </div>
+            <div class="wx-metric">
+              <span class="wx-m-icon">🌅</span>
+              <strong id="wxRiseLbl">--:-- am</strong>
+              <small id="wxRiseTxt">Sunrise</small>
+            </div>
+            <div class="wx-metric">
+              <span class="wx-m-icon">🌇</span>
+              <strong id="wxSetLbl">--:-- pm</strong>
+              <small id="wxSetTxt">Sunset</small>
+            </div>
+          </div>
+
+          <div class="wx-warning-banner" id="wxAlertBox">
+            <span class="wx-warn-icon">!</span>
+            <p id="wxAlertText">
+              Checking upcoming rain &amp; irrigation schedule...
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Next 2 Days Forecast -->
+        <div class="wx-glass-card wx-forecast-col">
+          <div class="wx-card-row">
+            <span class="wx-label" id="wxNextLbl">Next 2 Days</span>
+            <span class="wx-date">48h Outlook</span>
+          </div>
+
+          <div class="wx-days-stack">
+            <div class="wx-day-mini">
+              <div>
+                <div class="wx-day-name" id="wxD1Name">Tomorrow</div>
+                <div class="wx-day-temp" id="wxD1Temp">--°C</div>
+                <div class="wx-day-hum" id="wxD1Hum">Humidity --%</div>
+              </div>
+              <div class="wx-day-icon" id="wxD1Icon">☀️</div>
+            </div>
+
+            <div class="wx-day-mini">
+              <div>
+                <div class="wx-day-name" id="wxD2Name">Day After</div>
+                <div class="wx-day-temp" id="wxD2Temp">--°C</div>
+                <div class="wx-day-hum" id="wxD2Hum">Humidity --%</div>
+              </div>
+              <div class="wx-day-icon" id="wxD2Icon">🌦️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Market Intelligence Section Starts -->
+    <section class="market-section" id="market">
+      <div class="heading">
+        <span class="mkt-live-pill"><span class="pulse-dot"></span> AGMARKNET MANDI FEED · 2026–27</span>
+        <h1>📊 Market Intelligence</h1>
+        <p>Live wholesale mandi prices, MSP benchmarks, and arrival trends across India</p>
+      </div>
+
+      <div class="mkt-stats">
+        <div class="mkt-stat">
+          <div class="stat-top"><span>Crops Tracked</span><span>🌾</span></div>
+          <h3 id="s-total">--</h3>
+          <small>Matching commodities</small>
+        </div>
+        <div class="mkt-stat stat-up">
+          <div class="stat-top"><span>Rising Crops</span><span>📈</span></div>
+          <h3 id="s-up">--</h3>
+          <small>Positive 24h momentum</small>
+        </div>
+        <div class="mkt-stat stat-dn">
+          <div class="stat-top"><span>Falling Crops</span><span>📉</span></div>
+          <h3 id="s-dn">--</h3>
+          <small>Price correction</small>
+        </div>
+        <div class="mkt-stat">
+          <div class="stat-top"><span>Avg Modal Price</span><span>💰</span></div>
+          <h3 id="s-avg">--</h3>
+          <small>Per Quintal (100 kg)</small>
+        </div>
+      </div>
+
+      <div class="mkt-controls">
+        <input
+          type="text"
+          id="srch"
+          placeholder="🔍 Search crop or mandi (e.g., Wheat, Azadpur, Lasalgaon)..."
+          oninput="filterRows()"
+        />
+        <select id="catSel" onchange="filterRows()">
+          <option value="all">All Categories</option>
+          <option value="Cereal">🌾 Cereals</option>
+          <option value="Pulse">🫘 Pulses</option>
+          <option value="Vegetable">🥬 Vegetables</option>
+          <option value="Fruit">🍎 Fruits</option>
+          <option value="Cash Crop">🌿 Cash Crops &amp; Spices</option>
+        </select>
+        <select id="trendSel" onchange="filterRows()">
+          <option value="all">All Trends</option>
+          <option value="up">📈 Rising Only</option>
+          <option value="dn">📉 Falling Only</option>
+        </select>
+        <button type="button" id="mktRefreshBtn" class="analyze-btn" onclick="initMarket()">
+          🔄 Refresh
+        </button>
+      </div>
+
+      <div class="mkt-table-wrap">
+        <table class="mkt-table">
+          <thead>
+            <tr>
+              <th>Commodity</th>
+              <th>Mandi (APMC)</th>
+              <th>Modal Price</th>
+              <th>Min – Max Range</th>
+              <th>MSP Benchmark</th>
+              <th>24h Trend</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="mktBody"></tbody>
+        </table>
+      </div>
+
+      <div class="mkt-chart-section">
+        <div class="chart-header">
+          <div>
+            <h3>Modal Price vs. MSP Comparison (₹/Quintal)</h3>
+            <p>Compare live wholesale mandi rates against Government MSP benchmarks</p>
+          </div>
+          <span class="mkt-updated" id="updLbl"></span>
+        </div>
+        <div style="position: relative; width: 100%; height: 300px;">
+          <canvas id="priceChart"></canvas>
+        </div>
+      </div>
+
+      <div class="mkt-chart-section" style="margin-top: 2.2rem;">
+        <div class="chart-header">
+          <div>
+            <h3>📈 Price Trends (7-Day Trajectory)</h3>
+            <p>Select a commodity to view recent wholesale price movement</p>
+          </div>
+          <select
+            id="trendCropSel"
+            onchange="updateTrendChart()"
+            style="min-width: 210px; padding: 0.8rem 1.4rem; border: 1.5px solid #d5e2db; border-radius: 0.8rem; font-size: 1.35rem; background: #fff; cursor: pointer;"
+          ></select>
+        </div>
+        <div style="position: relative; width: 100%; height: 260px;">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+    </section>
+    <!-- Market Intelligence Section Ends -->
+
+    <!-- Features Section Starts -->
+    <section class="features" id="features">
+      <div class="heading">
+        <h1>Features</h1>
+        <p>
+          KissanHelp provides farmers with essential tools for smarter farming. It
+          offers personalized crop recommendations based on soil and climate,
+          helps identify plant diseases through image analysis, and provides
+          real-time weather forecasts. The app also includes features for crop
+          planning and guidance, ensuring optimal farming decisions for better
+          yields and healthier crops.
+        </p>
+      </div>
+
+      <div class="button-container0">
+        <a
+          href="https://cropreccomendation-egxuk682vfyov9envvu3wu.streamlit.app/"
+          class="buttonn active"
+          >Crop Recommendations</a
+        >
+        <a
+          href="https://kissanapp-diasease-fjzs9hkpjqxhsnjyxhzrgt.streamlit.app"
+          class="buttonn"
+          >Identify Plant Diseases</a
+        >
+        <a href="weather-forecast/index.html" class="buttonn"
+          >Today's Weather Forecast</a
+        >
+        <a href="developing-phase/index.html" class="buttonn"
+          >Fertilizer recommendation</a
+        >
+        <a href="developing-phase/index.html" class="buttonn"
+          >Cattle Monitoring</a
+        >
+        <a href="crops_by_season.html" class="buttonn">Smart Farming Guidance</a>
+        <a
+          href="fertilizer-recommendation.html"
+          class="buttonn"
+          >Fertilizer Shop</a
+        >
+      </div>
+
+      <div class="row">
+        <div class="image">
+          <img
+            src="images/weather.png"
+            alt="crop-planning"
+            class="rounded-corner-image"
+          />
+        </div>
+
+        <div class="content">
+          <h1>weather Forecast</h1>
+          <p>
+            Plan Your Farming With Precision! Check Real-Time Weather Insights
+            On Temperature, Humidity, And More. Integrated With Our
+            Crop-Prediction Model For Optimal Decisions. Explore Historical
+            Data, Get Alerts, And Access Educational Resources.
+          </p>
+          <a href="weather-forecast/index.html" class="all-btn">more info</a>
+        </div>
+
+        <div class="content">
+          <h1>Smart Crop Planning</h1>
+          <p>
+            Harness the power of data analysis to predict crop suitability,
+            providing insights into optimal cultivation conditions. It
+            optimizes farming decisions based on comprehensive factors like soil
+            quality, weather, and more.
+          </p>
+          <a href="crops_by_season.html" class="all-btn">more info</a>
+        </div>
+
+        <div class="image">
+          <img
+            src="images/planning.png"
+            alt="crop-planning"
+            class="rounded-corner-image"
+          />
+        </div>
+
+        <div class="image">
+          <img
+            src="images/disease detect.png"
+            alt="Disease-Detection"
+            class="rounded-corner-image"
+          />
+        </div>
+
+        <div class="content">
+          <h1>Plant Disease Identification</h1>
+          <p>
+            Assist farmers in detecting plant diseases by enabling image
+            uploads, utilizing this analysis for prompt and precise
+            identification, enhancing farming efficiency and crop management.
+          </p>
+          <a
+            href="https://kissanapp-diasease-fjzs9hkpjqxhsnjyxhzrgt.streamlit.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="all-btn"
+            >more info</a
+          >
+        </div>
+
+        <div class="content">
+          <h1>Smart Farming, Simple Guidance</h1>
+          <p>
+            Smart Crop Guide offers a simple, step-by-step plan for growing
+            crops. It provides expert planting tips, tracks growth stages, and
+            sends watering reminders. The app also gives pest control advice,
+            harvest timing, weather updates, and fertilizer recommendations to
+            ensure healthy crops.
+          </p>
+          <a href="crops_by_season.html" class="all-btn">more info</a>
+        </div>
+
+        <div class="image">
+          <img
+            src="images/guide.png"
+            alt="ranked-recommendations"
+            class="rounded-corner-image"
+          />
+        </div>
+
+        <div class="image">
+          <img
+            src="images/tech.png"
+            alt="modern-farms"
+            class="rounded-corner-image"
+          />
+        </div>
+
+        <div class="content">
+          <h1>Innovations for Modern Farms</h1>
+          <p>
+            Smart Crop Tech, Precision Farming, and Customizable Solutions for
+            Sustainable and Efficient Agriculture!
+          </p>
+          <a href="farm-ndvi.html" class="all-btn">more info</a>
+        </div>
+
+        <div class="content">
+          <h1>User-Friendly Interface</h1>
+          <p>
+            Our application features a user-friendly interface designed for
+            farmers of all technological backgrounds. With simple inputs like
+            location and crop selection, users can effortlessly access detailed
+            information on crop suitability and recommended planting schedules.
+          </p>
+          <a href="explore/index.html" class="all-btn">more info</a>
+        </div>
+
+        <div class="image">
+          <img
+            src="images/easy_interface.png"
+            alt="user-friendly"
+            class="rounded-corner-image"
+          />
+        </div>
+      </div>
+    </section>
+    <!-- Features Section Ends -->
+
+    <!-- About Section Starts -->
+    <section class="about" id="about">
+      <div class="heading"></div>
+    </section>
+    <!-- About Section Ends -->
+
+    <!-- Footer Section Starts -->
+    <section class="footer" id="footer">
+      <div class="team-section">
+        <h2>👨‍💻 Team Members</h2>
+
+        <div class="team-container">
+          <div class="team-card">
+            <h3>Kanchan</h3>
+          </div>
+
+          <div class="team-card">
+            <h3>Rishav</h3>
+          </div>
+
+          <div class="team-card">
+            <h3>Rajveer</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-container">
+        <div class="box">
+          <h3>quick links</h3>
+          <a href="#home"><i class="fas fa-chevron-right"></i>home</a>
+          <a href="#features"><i class="fas fa-chevron-right"></i>features</a>
+          <a href="#about"><i class="fas fa-chevron-right"></i>about</a>
+        </div>
+
+        <div class="box">
+          <h3>extra links</h3>
+          <a href="#features"><i class="fas fa-chevron-right"></i>ask questions</a>
+          <a href="#footer"><i class="fas fa-chevron-right"></i>terms of use</a>
+          <a href="#footer"><i class="fas fa-chevron-right"></i>privacy policy</a>
+        </div>
+
+        <div class="box">
+          <h3>Helpful Resources</h3>
+          <a href="#features"><i class="fas fa-chevron-right"></i> FAQs</a>
+          <a href="crops_by_season.html"><i class="fas fa-chevron-right"></i> User Guides</a>
+          <a href="#footer"><i class="fas fa-chevron-right"></i> Support Center</a>
+        </div>
+      </div>
+
+      <div class="credit">
+        © Copyright – All Rights Reserved
+        <a href="#home"><span>Team KissanHelp</span></a>
+      </div>
+    </section>
+    <!-- Footer Section Ends -->
+
+    <!-- Floating Expense Tracker Button -->
+    <button
+      type="button"
+      id="khFloatingExpBtn"
+      title="Open Farm Expense Tracker"
+      aria-label="Open Farm Expense Tracker"
+      style="
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 2200;
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        border: 2px solid rgba(101, 214, 92, 0.55);
+        background: rgba(18, 38, 28, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #ffffff;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        padding: 4px;
+      "
+      onmouseover="this.style.transform='scale(1.06)'; this.style.boxShadow='0 12px 32px rgba(0, 0, 0, 0.45)';"
+      onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 10px 28px rgba(0, 0, 0, 0.35)';"
+    >
+      <img
+        src="vids/download.png"
+        alt="Expense Tracker"
+        style="width: 34px; height: 34px; object-fit: contain; border-radius: 50%;"
+      />
+      <span class="kh-sticker-title" style="font-size: 9px; font-weight: 700; line-height: 1.1;">Expense Tracker</span>
+    </button>
+
+    <!-- Expense Tracker Backdrop & Drawer -->
+    <div
+      id="khCalExpBackdrop"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.14);
+        z-index: 2250;
+      "
+    ></div>
+
+    <aside
+      id="khCalExpDrawer"
+      style="
+        display: none;
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        bottom: 20px;
+        width: 390px;
+        max-width: calc(100vw - 40px);
+        background: rgba(16, 42, 28, 0.52);
+        backdrop-filter: blur(16px) saturate(140%);
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 18px;
+        color: #f8fafc;
+        z-index: 2300;
+        padding: 20px;
+        overflow-y: auto;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        font-size: 14px;
+      "
+    >
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff;">
+          Farm Expense Tracker
+        </h3>
+        <button
+          type="button"
+          id="khCloseCalExpBtn"
+          aria-label="Close Expense Tracker"
+          style="
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            line-height: 1;
+          "
+        >
+          &times;
+        </button>
+      </div>
+
+      <div
+        style="
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          padding: 14px;
+          margin-bottom: 16px;
+        "
+      >
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <button
+            type="button"
+            id="khPrevMonthBtn"
+            style="background: rgba(255,255,255,0.1); border: none; color: #fff; width: 28px; height: 28px; border-radius: 6px; cursor: pointer;"
+          >
+            &#8249;
+          </button>
+          <strong id="khCalMonthLabel" style="font-size: 15px; color: #e2e8f0;">November 2026</strong>
+          <button
+            type="button"
+            id="khNextMonthBtn"
+            style="background: rgba(255,255,255,0.1); border: none; color: #fff; width: 28px; height: 28px; border-radius: 6px; cursor: pointer;"
+          >
+            &#8250;
+          </button>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 6px;
+          "
+        >
+          <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+        </div>
+
+        <div
+          id="khCalGrid"
+          style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;"
+        ></div>
+      </div>
+
+      <div
+        id="khSelectedDateBox"
+        style="
+          background: rgba(16, 185, 129, 0.12);
+          border: 1px solid rgba(101, 214, 92, 0.35);
+          border-radius: 12px;
+          padding: 12px;
+          margin-bottom: 16px;
+        "
+      >
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+          <span style="font-weight: 700; color: #86efac; font-size: 13px;">
+            📅 Selected Date: <span id="khSelectedDateText">--</span>
+          </span>
+        </div>
+
+        <form id="khCalExpenseForm" style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <select
+              id="khCalCatInput"
+              style="
+                padding: 8px 10px;
+                border-radius: 8px;
+                border: 1px solid rgba(255,255,255,0.2);
+                background: #102419;
+                color: #fff;
+                font-size: 13px;
+              "
+            >
+              <option value="Seeds">🌱 Seeds</option>
+              <option value="Fertilizer">🧪 Fertilizer</option>
+              <option value="Water">💧 Water</option>
+              <option value="Other">📦 Other</option>
+            </select>
+
+            <input
+              type="number"
+              id="khCalAmtInput"
+              placeholder="Amount (₹)"
+              min="1"
+              step="any"
+              required
+              style="
+                padding: 8px 10px;
+                border-radius: 8px;
+                border: 1px solid rgba(255,255,255,0.2);
+                background: #102419;
+                color: #fff;
+                font-size: 13px;
+              "
+            />
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <input
+              type="text"
+              id="khCalNoteInput"
+              placeholder="Item note (e.g., Wheat Seeds, Urea)"
+              required
+              style="
+                flex: 1;
+                padding: 8px 10px;
+                border-radius: 8px;
+                border: 1px solid rgba(255,255,255,0.2);
+                background: #102419;
+                color: #fff;
+                font-size: 13px;
+              "
+            />
+            <button
+              type="submit"
+              style="
+                background: #22c55e;
+                color: #052e16;
+                border: none;
+                border-radius: 8px;
+                padding: 8px 14px;
+                font-weight: 700;
+                font-size: 13px;
+                cursor: pointer;
+              "
+            >
+              + Add
+            </button>
+          </div>
+        </form>
+
+        <div id="khDayEntriesList" style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;"></div>
+      </div>
+
+      <div
+        style="
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 12px;
+          padding: 14px;
+          margin-bottom: 14px;
+        "
+      >
+        <h4 style="margin: 0 0 10px; font-size: 15px; color: #ffffff;">Summary KPI (Selected Month)</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; color: #cbd5e1;">
+          <div>🌱 Seeds: <strong id="khKpiSeeds" style="color: #fff;">₹0</strong></div>
+          <div>🧪 Fertilizer: <strong id="khKpiFert" style="color: #fff;">₹0</strong></div>
+          <div>💧 Water: <strong id="khKpiWater" style="color: #fff;">₹0</strong></div>
+          <div>📦 Other: <strong id="khKpiOther" style="color: #fff;">₹0</strong></div>
+        </div>
+
+        <div
+          style="
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div>
+            <small style="display: block; color: #94a3b8; font-size: 11px;">Monthly Total</small>
+            <strong id="khKpiMonthTotal" style="font-size: 17px; color: #4ade80;">₹0</strong>
+          </div>
+          <div style="text-align: right;">
+            <small style="display: block; color: #94a3b8; font-size: 11px;">Yearly Total (<span id="khKpiYearLbl">2026</span>)</small>
+            <strong id="khKpiYearTotal" style="font-size: 17px; color: #38bdf8;">₹0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="margin: 0 0 8px; font-size: 14px; color: #e2e8f0;">Recent Activity</h4>
+        <div id="khRecentActivityList" style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px;"></div>
+      </div>
+    </aside>
+
+    <!-- Sidebar Toggle Script -->
+    <script>
+      (function () {
+        const openBtn = document.getElementById("openSidebarBtn");
+        const closeBtn = document.getElementById("closeSidebarBtn");
+        const sidebar = document.getElementById("featureSidebar");
+        const backdrop = document.getElementById("featureSidebarBackdrop");
+
+        function openFeatureSidebar() {
+          if (sidebar) sidebar.style.left = "0";
+          if (backdrop) backdrop.style.display = "block";
+        }
+
+        function closeFeatureSidebar() {
+          if (sidebar) sidebar.style.left = "-290px";
+          if (backdrop) backdrop.style.display = "none";
+        }
+
+        if (openBtn) openBtn.addEventListener("click", openFeatureSidebar);
+        if (closeBtn) closeBtn.addEventListener("click", closeFeatureSidebar);
+        if (backdrop) backdrop.addEventListener("click", closeFeatureSidebar);
+      })();
+    </script>
+
+    <!-- Calendar Expense Tracker Script -->
+    <script>
+      (function () {
+        const STORAGE_KEY = "kissanhelp_calendar_expenses_v1";
+
+        const openBtn = document.getElementById("khFloatingExpBtn");
+        const sidebarLink = document.getElementById("openExpenseTrackerLink");
+        const drawer = document.getElementById("khCalExpDrawer");
+        const backdrop = document.getElementById("khCalExpBackdrop");
+        const closeBtn = document.getElementById("khCloseCalExpBtn");
+
+        const prevMonthBtn = document.getElementById("khPrevMonthBtn");
+        const nextMonthBtn = document.getElementById("khNextMonthBtn");
+        const monthLabel = document.getElementById("khCalMonthLabel");
+        const calGrid = document.getElementById("khCalGrid");
+
+        const selectedDateText = document.getElementById("khSelectedDateText");
+        const form = document.getElementById("khCalExpenseForm");
+        const catInput = document.getElementById("khCalCatInput");
+        const amtInput = document.getElementById("khCalAmtInput");
+        const noteInput = document.getElementById("khCalNoteInput");
+        const dayEntriesList = document.getElementById("khDayEntriesList");
+
+        const kpiSeeds = document.getElementById("khKpiSeeds");
+        const kpiFert = document.getElementById("khKpiFert");
+        const kpiWater = document.getElementById("khKpiWater");
+        const kpiOther = document.getElementById("khKpiOther");
+        const kpiMonthTotal = document.getElementById("khKpiMonthTotal");
+        const kpiYearTotal = document.getElementById("khKpiYearTotal");
+        const kpiYearLbl = document.getElementById("khKpiYearLbl");
+        const recentList = document.getElementById("khRecentActivityList");
+
+        const today = new Date();
+        let viewYear = today.getFullYear();
+        let viewMonth = today.getMonth();
+        let selectedISO = toISODate(today);
+
+        function toISODate(d) {
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, "0");
+          const day = String(d.getDate()).padStart(2, "0");
+          return `${y}-${m}-${day}`;
+        }
+
+        function formatDisplayDate(iso) {
+          const [y, m, d] = iso.split("-").map(Number);
+          return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+          });
+        }
+
+        function formatINR(num) {
+          return "₹" + Number(num || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+        }
+
+        function loadData() {
+          try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+          } catch (_) {
+            return [];
+          }
+        }
+
+        function saveData(records) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+        }
+
+        window.khRemoveCalExpense = function (id) {
+          const updated = loadData().filter((item) => item.id !== id);
+          saveData(updated);
+          renderAll();
+        };
+
+        function renderCalendar(records) {
+          const monthName = new Date(viewYear, viewMonth, 1).toLocaleDateString("en-IN", {
+            month: "long",
+            year: "numeric"
+          });
+          monthLabel.textContent = monthName;
+
+          const spendByDate = {};
+          records.forEach((r) => {
+            spendByDate[r.date] = (spendByDate[r.date] || 0) + Number(r.amount);
+          });
+
+          const firstDayIndex = new Date(viewYear, viewMonth, 1).getDay();
+          const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+          let cellsHtml = "";
+          for (let i = 0; i < firstDayIndex; i++) {
+            cellsHtml += `<div></div>`;
+          }
+
+          for (let day = 1; day <= daysInMonth; day++) {
+            const iso = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+            const hasSpend = Boolean(spendByDate[iso]);
+            const isSelected = iso === selectedISO;
+
+            cellsHtml += `
+              <button
+                type="button"
+                data-iso="${iso}"
+                class="kh-cal-day-btn"
+                style="
+                  position: relative;
+                  height: 40px;
+                  border-radius: 9px;
+                  border: ${isSelected ? "2px solid #4ade80" : "1px solid rgba(255,255,255,0.08)"};
+                  background: ${isSelected ? "rgba(74, 222, 128, 0.22)" : "rgba(255,255,255,0.04)"};
+                  color: #f8fafc;
+                  font-size: 13px;
+                  font-weight: ${isSelected ? "700" : "500"};
+                  cursor: pointer;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  padding: 0;
+                "
+              >
+                <span>${day}</span>
+                ${
+                  hasSpend
+                    ? `<span style="
+                        width: 14px;
+                        height: 14px;
+                        border-radius: 50%;
+                        background: #22c55e;
+                        color: #052e16;
+                        font-size: 9px;
+                        font-weight: 800;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-top: 1px;
+                      ">₹</span>`
+                    : ""
+                }
+              </button>
+            `;
+          }
+
+          calGrid.innerHTML = cellsHtml;
+
+          calGrid.querySelectorAll(".kh-cal-day-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              selectedISO = btn.getAttribute("data-iso");
+              renderAll();
+            });
+          });
+        }
+
+        function renderSelectedDay(records) {
+          selectedDateText.textContent = formatDisplayDate(selectedISO);
+          const dayItems = records.filter((r) => r.date === selectedISO);
+
+          if (!dayItems.length) {
+            dayEntriesList.innerHTML = `<small style="color: #94a3b8;">No expenses on this date yet. Add one above.</small>`;
+            return;
+          }
+
+          dayEntriesList.innerHTML = dayItems
+            .map(
+              (item) => `
+              <div style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                background: rgba(0, 0, 0, 0.28);
+                padding: 6px 10px;
+                border-radius: 7px;
+                font-size: 12.5px;
+              ">
+                <span><strong>${escapeHtml(item.category)}:</strong> ${escapeHtml(item.note)}</span>
+                <span style="display: flex; align-items: center; gap: 8px;">
+                  <strong style="color: #4ade80;">${formatINR(item.amount)}</strong>
+                  <button
+                    type="button"
+                    onclick="window.khRemoveCalExpense(${item.id})"
+                    style="background: none; border: none; color: #f87171; font-size: 15px; cursor: pointer;"
+                  >&times;</button>
+                </span>
+              </div>
+            `
+            )
+            .join("");
+        }
+
+        function renderKPIs(records) {
+          const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}`;
+          const yearPrefix = `${viewYear}-`;
+
+          let seeds = 0;
+          let fert = 0;
+          let water = 0;
+          let other = 0;
+          let yearTotal = 0;
+
+          records.forEach((r) => {
+            const amt = Number(r.amount) || 0;
+            if (r.date.startsWith(yearPrefix)) {
+              yearTotal += amt;
+            }
+            if (r.date.startsWith(monthPrefix)) {
+              if (r.category === "Seeds") seeds += amt;
+              else if (r.category === "Fertilizer") fert += amt;
+              else if (r.category === "Water") water += amt;
+              else other += amt;
+            }
+          });
+
+          const monthTotal = seeds + fert + water + other;
+
+          kpiSeeds.textContent = formatINR(seeds);
+          kpiFert.textContent = formatINR(fert);
+          kpiWater.textContent = formatINR(water);
+          kpiOther.textContent = formatINR(other);
+          kpiMonthTotal.textContent = formatINR(monthTotal);
+          kpiYearLbl.textContent = viewYear;
+          kpiYearTotal.textContent = formatINR(yearTotal);
+
+          const latest = records.slice().reverse().slice(0, 5);
+          if (!latest.length) {
+            recentList.innerHTML = `<small style="color: #94a3b8;">No recent activity.</small>`;
+          } else {
+            recentList.innerHTML = latest
+              .map(
+                (r) => `
+                <div style="
+                  display: flex;
+                  justify-content: space-between;
+                  padding: 6px 10px;
+                  border-radius: 7px;
+                  background: rgba(255, 255, 255, 0.04);
+                  color: #cbd5e1;
+                ">
+                  <span><strong style="color: #94a3b8;">${formatDisplayDate(r.date).slice(0, 6)}</strong> · ${escapeHtml(r.note)} (${escapeHtml(r.category)})</span>
+                  <strong style="color: #4ade80;">${formatINR(r.amount)}</strong>
+                </div>
+              `
+              )
+              .join("");
+          }
+        }
+
+        function renderAll() {
+          const records = loadData();
+          renderCalendar(records);
+          renderSelectedDay(records);
+          renderKPIs(records);
+        }
+
+        function openDrawer() {
+          const closeSidebarFn = document.getElementById("closeSidebarBtn");
+          if (closeSidebarFn) closeSidebarFn.click();
+          renderAll();
+          if (drawer) drawer.style.display = "block";
+          if (backdrop) backdrop.style.display = "block";
+        }
+
+        function closeDrawer() {
+          if (drawer) drawer.style.display = "none";
+          if (backdrop) backdrop.style.display = "none";
+        }
+
+        if (openBtn) openBtn.addEventListener("click", openDrawer);
+        if (sidebarLink) {
+          sidebarLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            openDrawer();
+          });
+        }
+        if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+        if (backdrop) backdrop.addEventListener("click", closeDrawer);
+
+        if (prevMonthBtn) {
+          prevMonthBtn.addEventListener("click", () => {
+            viewMonth--;
+            if (viewMonth < 0) {
+              viewMonth = 11;
+              viewYear--;
+            }
+            selectedISO = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-01`;
+            renderAll();
+          });
+        }
+
+        if (nextMonthBtn) {
+          nextMonthBtn.addEventListener("click", () => {
+            viewMonth++;
+            if (viewMonth > 11) {
+              viewMonth = 0;
+              viewYear++;
+            }
+            selectedISO = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-01`;
+            renderAll();
+          });
+        }
+
+        if (form) {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const amount = parseFloat(amtInput.value);
+            const note = noteInput.value.trim();
+            const category = catInput.value;
+            if (!note || isNaN(amount) || amount <= 0) return;
+
+            const records = loadData();
+            records.push({
+              id: Date.now(),
+              date: selectedISO,
+              category,
+              amount,
+              note
+            });
+            saveData(records);
+            amtInput.value = "";
+            noteInput.value = "";
+            renderAll();
+          });
+        }
+      })();
+    </script>
+
+    <!-- Main Scripts (Chart.js -> market.js -> main.js) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script src="js/market.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Auto-Translation Helper -->
+    <script>
+      (function () {
+        const CACHE_KEY = "kissanhelp_auto_translate_cache_v1";
+        const LANG_STORAGE = "kissanLang";
+
+        const EN_TO_HI = {
+          "Features": "विशेषताएं",
+          "Crop Recommendations": "फसल सिफारिश",
+          "Identify Plant Diseases": "पौधों की बीमारी पहचानें",
+          "Today's Weather Forecast": "आज का मौसम पूर्वानुमान",
+          "Fertilizer Recommendation": "उर्वरक सिफारिश",
+          "Fertilizer recommendation": "उर्वरक सिफारिश",
+          "Cattle Monitoring": "पशु निगरानी",
+          "Smart Farming Guidance": "स्मार्ट खेती मार्गदर्शन",
+          "Fertilizer Shop": "उर्वरक दुकान",
+          "Expense Tracker": "खर्च ट्रैकर",
+          "Farm Expense Tracker": "कृषि खर्च ट्रैकर",
+          "Shop": "दुकान",
+          "🏪Shop": "🏪 दुकान",
+          "EXPLORE NOW": "अभी देखें",
+          "⚙️ Settings": "⚙️ सेटिंग्स",
+          "🌐 Language": "🌐 भाषा",
+          "YOUR SMART FARMING ASSISTANT": "आपका स्मार्ट खेती सहायक",
+          "Smart Crops, Smart Choices with KissanHelp!": "स्मार्ट फसल, स्मार्ट विकल्प - KissanHelp के साथ!",
+          "Smart Farming guide": "स्मार्ट खेती गाइड",
+          "Smart Farming Guide": "स्मार्ट खेती गाइड",
+          "Today's Weather": "आज का मौसम",
+          "Real-time field weather & irrigation advisory": "रीयल-टाइम खेत का मौसम और सिंचाई सलाह",
+          "Today": "आज",
+          "Today is a good day for irrigation": "आज सिंचाई के लिए अच्छा दिन है",
+          "Rain detected — skip irrigation today": "बारिश दर्ज की गई — आज सिंचाई न करें",
+          "Weather Information": "मौसम की जानकारी",
+          "Clear Sky": "साफ़ आसमान",
+          "Mainly Clear": "मुख्यतः साफ़",
+          "Partly Cloudy": "आंशिक रूप से बादल",
+          "Overcast": "घने बादल",
+          "Foggy": "कोहरा",
+          "Light Drizzle": "हल्की बूंदाबांदी",
+          "Drizzle": "बूंदाबांदी",
+          "Light Rain": "हल्की बारिश",
+          "Moderate Rain": "मध्यम बारिश",
+          "Heavy Rain": "भारी बारिश",
+          "Rain Showers": "बारिश की बौछारें",
+          "Thunderstorm": "आंधी-तूफ़ान",
+          "Soil Temp": "मिट्टी का तापमान",
+          "Wind": "हवा",
+          "Precipitation": "वर्षा",
+          "Humidity": "नमी",
+          "Sunrise": "सूर्योदय",
+          "Sunset": "सूर्यास्त",
+          "Checking upcoming rain & irrigation schedule...": "आगामी बारिश और सिंचाई कार्यक्रम की जाँच हो रही है...",
+          "Clear and dry conditions expected over the next 48 hours. Safe to schedule watering and fertilizer application.": "अगले 48 घंटों में मौसम साफ़ और शुष्क रहने की संभावना है। सिंचाई और उर्वरक डालने के लिए सुरक्षित समय है।",
+          "Next 2 Days": "अगले 2 दिन",
+          "48h Outlook": "48 घंटे का पूर्वानुमान",
+          "Tomorrow": "कल",
+          "Day After": "परसों",
+          "AGMARKNET MANDI FEED · 2026–27": "एगमार्कनेट मंडी फ़ीड · 2026–27",
+          "📊 Market Intelligence": "📊 बाज़ार जानकारी",
+          "Live wholesale mandi prices, MSP benchmarks, and arrival trends across India": "भारत भर की मंडियों में फसलों के मौजूदा भाव और MSP तुलना",
+          "Crops Tracked": "ट्रैक की गई फसलें",
+          "Across major APMCs": "प्रमुख मंडियों में",
+          "Rising Crops": "बढ़ती कीमतें",
+          "Positive 24h momentum": "24 घंटे में तेजी",
+          "Falling Crops": "गिरती कीमतें",
+          "Price correction": "कीमत में गिरावट",
+          "Avg Modal Price": "औसत मॉडल भाव",
+          "Per Quintal (100 kg)": "प्रति क्विंटल (100 किग्रा)",
+          "All Categories": "सभी श्रेणियाँ",
+          "🌾 Cereals": "🌾 अनाज",
+          "🥬 Vegetables": "🥬 सब्जियाँ",
+          "🌿 Cash Crops & Spices": "🌿 नकदी फसलें और मसाले",
+          "All Trends": "सभी रुझान",
+          "📈 Rising Only": "📈 केवल बढ़ते भाव",
+          "📉 Falling Only": "📉 केवल गिरते भाव",
+          "Commodity": "फसल / जिंस",
+          "Mandi (APMC)": "मंडी (APMC)",
+          "Modal Price": "मॉडल भाव",
+          "Min – Max Range": "न्यूनतम – अधिकतम भाव",
+          "MSP Benchmark": "MSP मानक",
+          "24h Trend": "24 घंटे का रुझान",
+          "Action": "कार्रवाई",
+          "📊 Analyze": "📊 विश्लेषण",
+          "Analyze": "विश्लेषण",
+          "Non-MSP Crop": "गैर-MSP फसल",
+          "Paddy (Common)": "धान (सामान्य)",
+          "Wheat": "गेहूँ",
+          "Maize": "मक्का",
+          "Cotton (Medium)": "कपास (मध्यम)",
+          "Mustard": "सरसों",
+          "Tomato": "टमाटर",
+          "Onion": "प्याज़",
+          "Potato": "आलू",
+          "Cabbage": "पत्तागोभी",
+          "Green Peas": "हरी मटर",
+          "Garlic": "लहसुन",
+          "Ginger": "अदरक",
+          "Modal Price vs. MSP Comparison (₹/Quintal)": "मॉडल भाव बनाम MSP तुलना (₹/क्विंटल)",
+          "Compare live wholesale mandi rates against Government MSP benchmarks": "सरकारी MSP मानकों के साथ लाइव थोक मंडी दरों की तुलना करें",
+          "📈 Price Trends (7-Day Trajectory)": "📈 मूल्य रुझान (7-दिन का ग्राफ)",
+          "Select a commodity to view recent wholesale price movement": "हाल के थोक मूल्य उतार-चढ़ाव देखने के लिए फसल चुनें",
+          "KissanHelp provides farmers with essential tools for smarter farming. It offers personalized crop recommendations based on soil and climate, helps identify plant diseases through image analysis, and provides real-time weather forecasts. The app also includes features for crop planning and guidance, ensuring optimal farming decisions for better yields and healthier crops.": "KissanHelp किसानों को स्मार्ट खेती के लिए जरूरी उपकरण देता है। यह मिट्टी और जलवायु के आधार पर व्यक्तिगत फसल सिफारिशें, छवि विश्लेषण से पौधों की बीमारियों की पहचान, और रीयल-टाइम मौसम पूर्वानुमान प्रदान करता है।",
+          "weather Forecast": "मौसम पूर्वानुमान",
+          "Plan Your Farming With Precision! Check Real-Time Weather Insights On Temperature, Humidity, And More. Integrated With Our Crop-Prediction Model For Optimal Decisions. Explore Historical Data, Get Alerts, And Access Educational Resources.": "सटीकता के साथ अपनी खेती की योजना बनाएं! तापमान, नमी और अन्य मौसम जानकारियों की जांच करें, अलर्ट प्राप्त करें और बेहतर फसल निर्णय लें।",
+          "Smart Crop Planning": "स्मार्ट फसल योजना",
+          "Harness the power of data analysis to predict crop suitability, providing insights into optimal cultivation conditions. It optimizes farming decisions based on comprehensive factors like soil quality, weather, and more.": "मिट्टी की गुणवत्ता, मौसम और अन्य कारकों के आधार पर उपयुक्त फसल चुनने के लिए डेटा विश्लेषण की शक्ति का उपयोग करें।",
+          "Plant Disease Identification": "पौधों के रोगों की पहचान",
+          "Assist farmers in detecting plant diseases by enabling image uploads, utilizing this analysis for prompt and precise identification, enhancing farming efficiency and crop management.": "फसल की तस्वीर अपलोड करके पौधों की बीमारियों की तुरंत और सटीक पहचान करें, जिससे फसल प्रबंधन बेहतर हो सके।",
+          "Smart Farming, Simple Guidance": "स्मार्ट खेती, सरल मार्गदर्शन",
+          "Smart Crop Guide offers a simple, step-by-step plan for growing crops. It provides expert planting tips, tracks growth stages, and sends watering reminders. The app also gives pest control advice, harvest timing, weather updates, and fertilizer recommendations to ensure healthy crops.": "स्मार्ट क्रॉप गाइड फसल उगाने की चरण-दर-चरण योजना, बुवाई के सुझाव, सिंचाई रिमाइंडर, कीट नियंत्रण सलाह और उर्वरक सिफारिशें प्रदान करता है।",
+          "Innovations for Modern Farms": "आधुनिक खेतों के लिए नवाचार",
+          "Smart Crop Tech, Precision Farming, and Customizable Solutions for Sustainable and Efficient Agriculture!": "टिकाऊ और कुशल कृषि के लिए स्मार्ट क्रॉप टेक, सटीक खेती और आधुनिक समाधान!",
+          "User-Friendly Interface": "उपयोग में आसान इंटरफ़ेस",
+          "Our application features a user-friendly interface designed for farmers of all technological backgrounds. With simple inputs like location and crop selection, users can effortlessly access detailed information on crop suitability and recommended planting schedules.": "हमारा ऐप सभी किसानों के लिए बेहद सरल बनाया गया है। केवल स्थान और फसल चुनकर आप बुवाई कार्यक्रम और फसल उपयुक्तता की पूरी जानकारी प्राप्त कर सकते हैं।",
+          "more info": "अधिक जानकारी",
+          "Summary KPI (Selected Month)": "मासिक सारांश (चयनित माह)",
+          "Monthly Total": "मासिक कुल",
+          "Recent Activity": "हाल की गतिविधि",
+          "No recent activity.": "कोई हालिया गतिविधि नहीं।",
+          "No expenses on this date yet. Add one above.": "इस तारीख पर अभी तक कोई खर्च दर्ज नहीं है। ऊपर जोड़ें।",
+          "+ Add": "+ जोड़ें",
+          "🌱 Seeds": "🌱 बीज",
+          "🧪 Fertilizer": "🧪 उर्वरक",
+          "💧 Water": "💧 पानी / सिंचाई",
+          "📦 Other": "📦 अन्य",
+          "👨‍💻 Team Members": "👨‍💻 टीम के सदस्य",
+          "quick links": "त्वरित लिंक",
+          "home": "होम",
+          "features": "विशेषताएं",
+          "about": "हमारे बारे में",
+          "extra links": "अतिरिक्त लिंक",
+          "ask questions": "प्रश्न पूछें",
+          "terms of use": "उपयोग की शर्तें",
+          "privacy policy": "गोपनीयता नीति",
+          "Helpful Resources": "उपयोगी संसाधन",
+          "FAQs": "सामान्य प्रश्न (FAQs)",
+          "User Guides": "उपयोगकर्ता गाइड",
+          "Support Center": "सहायता केंद्र",
+          "© Copyright – All Rights Reserved": "© कॉपीराइट – सर्वाधिकार सुरक्षित"
+        };
+
+        const PLACEHOLDERS_HI = {
+          wxCityInput: "स्थान खोजें (जैसे, मोहाली, शिमला)...",
+          srch: "🔍 फसल या मंडी खोजें (जैसे, गेहूँ, आज़ादपुर, लासलगांव)...",
+          khCalAmtInput: "राशि (₹)",
+          khCalNoteInput: "विवरण (जैसे, गेहूँ के बीज, यूरिया)"
+        };
+
+        const PLACEHOLDERS_EN = {
+          wxCityInput: "Search location (e.g., Mohali, Shimla)...",
+          srch: "🔍 Search crop or mandi (e.g., Wheat, Azadpur, Lasalgaon)...",
+          khCalAmtInput: "Amount (₹)",
+          khCalNoteInput: "Item note (e.g., Wheat Seeds, Urea)"
+        };
+
+        const HI_TO_EN = {};
+        Object.keys(EN_TO_HI).forEach((en) => {
+          HI_TO_EN[EN_TO_HI[en]] = en;
+        });
+
+        const originalTextMap = new WeakMap();
+        const originalPlaceholderMap = new WeakMap();
+        let apiCache = {};
+        let isTranslating = false;
+        let observerTimer = null;
+
+        try {
+          apiCache = JSON.parse(localStorage.getItem(CACHE_KEY)) || {};
+        } catch (_) {
+          apiCache = {};
+        }
+
+        function saveApiCache() {
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify(apiCache));
+          } catch (_) {}
+        }
+
+        function normalizeText(str) {
+          return str.replace(/\s+/g, " ").trim();
+        }
+
+        function applyPartialPhrases(clean, lang) {
+          if (lang === "hi") {
+            return clean
+              .replace("above MSP", "MSP से ऊपर")
+              .replace("below MSP", "MSP से नीचे")
+              .replace("Humidity", "नमी")
+              .replace("Benchmark APMC Feed · Updated", "बेंचमार्क मंडी फ़ीड · अपडेटेड")
+              .replace("Selected Date:", "चयनित तारीख:")
+              .replace("Yearly Total", "वार्षिक कुल");
+          }
+          return clean
+            .replace("MSP से ऊपर", "above MSP")
+            .replace("MSP से नीचे", "below MSP")
+            .replace("नमी", "Humidity")
+            .replace("बेंचमार्क मंडी फ़ीड · अपडेटेड", "Benchmark APMC Feed · Updated")
+            .replace("चयनित तारीख:", "Selected Date:")
+            .replace("वार्षिक कुल", "Yearly Total");
+        }
+
+        function getTextNodes() {
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+          const nodes = [];
+          let node;
+
+          while ((node = walker.nextNode())) {
+            const parent = node.parentElement;
+            if (!parent) continue;
+            const tag = parent.tagName;
+            if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") continue;
+            if (parent.closest("#settingsDropdown") || parent.closest("#ndviSuggestBox")) continue;
+
+            if (!originalTextMap.has(node)) {
+              originalTextMap.set(node, node.nodeValue);
+            }
+
+            const raw = node.nodeValue;
+            const clean = normalizeText(raw);
+            if (clean) {
+              nodes.push({ node, orig: originalTextMap.get(node), raw, clean });
+            }
+          }
+          return nodes;
+        }
+
+        function getPlaceholderInputs() {
+          return Array.from(document.querySelectorAll("input[placeholder]")).map((el) => {
+            if (!originalPlaceholderMap.has(el)) {
+              originalPlaceholderMap.set(el, el.placeholder);
+            }
+            return { el, orig: originalPlaceholderMap.get(el) };
+          });
+        }
+
+        async function fetchMyMemory(text, targetLang) {
+          const url =
+            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}` +
+            `&langpair=en|${encodeURIComponent(targetLang)}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          return (data.responseData && data.responseData.translatedText) || text;
+        }
+
+        async function translateUnmappedWithApi(strings, targetLang) {
+          const missing = strings.filter((s) => !apiCache[`${targetLang}::${s}`]);
+          if (missing.length > 0) {
+            const batchSize = 5;
+            for (let i = 0; i < missing.length; i += batchSize) {
+              const batch = missing.slice(i, i + batchSize);
+              await Promise.all(
+                batch.map(async (src) => {
+                  try {
+                    apiCache[`${targetLang}::${src}`] = await fetchMyMemory(src, targetLang);
+                  } catch (_) {
+                    apiCache[`${targetLang}::${src}`] = src;
+                  }
+                })
+              );
+            }
+            saveApiCache();
+          }
+          const lookup = {};
+          strings.forEach((s) => {
+            lookup[s] = apiCache[`${targetLang}::${s}`] || s;
+          });
+          return lookup;
+        }
+
+        window.setLang = async function (lang) {
+          if (isTranslating) return;
+          isTranslating = true;
+
+          try {
+            localStorage.setItem(LANG_STORAGE, lang);
+
+            document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+            const activeBtn = document.getElementById("btn-" + lang);
+            if (activeBtn) activeBtn.classList.add("active");
+
+            const dd = document.getElementById("settingsDropdown");
+            if (dd) dd.classList.remove("open");
+
+            const textNodes = getTextNodes();
+            const placeholderItems = getPlaceholderInputs();
+
+            if (lang === "en") {
+              textNodes.forEach(({ node, raw, clean, orig }) => {
+                if (HI_TO_EN[clean]) {
+                  node.nodeValue = raw.replace(clean, HI_TO_EN[clean]);
+                } else {
+                  const partial = applyPartialPhrases(clean, "en");
+                  if (partial !== clean) {
+                    node.nodeValue = raw.replace(clean, partial);
+                  } else if (/[A-Za-z]{2,}/.test(orig)) {
+                    node.nodeValue = orig;
+                  }
+                }
+              });
+
+              placeholderItems.forEach(({ el, orig }) => {
+                el.placeholder = PLACEHOLDERS_EN[el.id] || orig;
+              });
+              return;
+            }
+
+            const apiCandidates = new Set();
+
+            textNodes.forEach(({ node, raw, clean }) => {
+              if (lang === "hi" && EN_TO_HI[clean]) {
+                node.nodeValue = raw.replace(clean, EN_TO_HI[clean]);
+              } else {
+                const partial = applyPartialPhrases(clean, lang);
+                if (partial !== clean) {
+                  node.nodeValue = raw.replace(clean, partial);
+                } else if (/[A-Za-z]{2,}/.test(clean)) {
+                  apiCandidates.add(clean);
+                }
+              }
+            });
+
+            placeholderItems.forEach(({ el }) => {
+              if (lang === "hi" && PLACEHOLDERS_HI[el.id]) {
+                el.placeholder = PLACEHOLDERS_HI[el.id];
+              } else if (el.placeholder && /[A-Za-z]{2,}/.test(el.placeholder)) {
+                apiCandidates.add(normalizeText(el.placeholder));
+              }
+            });
+
+            if (apiCandidates.size > 0) {
+              const apiLookup = await translateUnmappedWithApi([...apiCandidates], lang);
+
+              textNodes.forEach(({ node, raw, clean }) => {
+                if (apiLookup[clean] && apiLookup[clean] !== clean) {
+                  node.nodeValue = raw.replace(clean, apiLookup[clean]);
+                }
+              });
+
+              placeholderItems.forEach(({ el }) => {
+                const key = normalizeText(el.placeholder);
+                if (apiLookup[key] && apiLookup[key] !== key) {
+                  el.placeholder = apiLookup[key];
+                }
+              });
+            }
+          } finally {
+            isTranslating = false;
+          }
+        };
+
+        const observer = new MutationObserver(() => {
+          if (isTranslating || localStorage.getItem(LANG_STORAGE) !== "hi") return;
+          clearTimeout(observerTimer);
+          observerTimer = setTimeout(() => {
+            window.setLang("hi");
+          }, 400);
+        });
+
+        window.addEventListener("load", async () => {
+          const savedLang = localStorage.getItem(LANG_STORAGE) || "en";
+          if (savedLang !== "en") {
+            await window.setLang(savedLang);
+          }
+          if (document.body) {
+            observer.observe(document.body, { childList: true, subtree: true });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

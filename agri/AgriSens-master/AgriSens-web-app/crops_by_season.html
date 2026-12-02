@@ -1,0 +1,2487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kisan Help Crop Seasons</title>
+
+  <!-- Google Fonts for English, Hindi (Devanagari), and Punjabi (Gurmukhi) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+
+  <style>
+    /* ==========================================================================
+       Kisan Help Crop Seasons - Complete Stylesheet
+       Includes: Light/Dark Theme, Glassmorphism UI, Live Blurred Farm Background,
+       English / Hindi / Punjabi Font Support, and Full Mobile Responsiveness
+       ========================================================================== */
+
+    /* --- 1. Theme Color Variables & Fonts (Light Mode Default) --- */
+    :root {
+      --bg: #e9f4ea;
+      --fg: #18261c;
+      --muted: #4b5e50;
+      --line: rgba(36, 92, 42, 0.16);
+      --card: rgba(255, 255, 255, 0.78);
+      --card-solid: #ffffff;
+      --glass-hero: rgba(255, 255, 255, 0.68);
+
+      /* Season Colors */
+      --summer: #a65e00;
+      --summer-a: rgba(255, 244, 200, 0.86);
+      --summer-b: rgba(255, 216, 120, 0.86);
+      --summer-bg: rgba(255, 252, 242, 0.80);
+
+      --winter: #2057b5;
+      --winter-a: rgba(219, 236, 255, 0.86);
+      --winter-b: rgba(168, 205, 248, 0.86);
+      --winter-bg: rgba(244, 249, 255, 0.80);
+
+      --rainy: #087253;
+      --rainy-a: rgba(208, 245, 232, 0.86);
+      --rainy-b: rgba(142, 222, 196, 0.86);
+      --rainy-bg: rgba(241, 251, 247, 0.80);
+
+      --year: #944a24;
+      --year-a: rgba(245, 228, 216, 0.86);
+      --year-b: rgba(222, 186, 162, 0.86);
+      --year-bg: rgba(250, 245, 240, 0.80);
+
+      /* Headings & Calendar Legend Colors */
+      --head-1: #247329;
+      --head-2: #c47600;
+      --head-3: #2057b5;
+      --sow: #e0a100;
+      --grow: #6db85c;
+      --harvest: #d9622b;
+      --off: rgba(228, 236, 230, 0.78);
+
+      /* Typography (Supports English, Devanagari, and Gurmukhi) */
+      --font-body: "Inter", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "Segoe UI", system-ui, Arial, sans-serif;
+      --font-head: "Space Grotesk", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "Segoe UI", system-ui, Arial, sans-serif;
+    }
+
+    /* --- 2. Dark Mode Variables (Auto & Manual Override) --- */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d1711;
+        --fg: #eaf2ec;
+        --muted: #afc4b4;
+        --line: rgba(120, 214, 132, 0.18);
+        --card: rgba(18, 30, 22, 0.76);
+        --card-solid: #16231a;
+        --glass-hero: rgba(14, 24, 18, 0.68);
+
+        --summer: #f5b83d;
+        --summer-a: rgba(74, 56, 16, 0.82);
+        --summer-b: rgba(110, 84, 22, 0.82);
+        --summer-bg: rgba(26, 24, 15, 0.80);
+
+        --winter: #7db0f5;
+        --winter-a: rgba(25, 45, 74, 0.82);
+        --winter-b: rgba(38, 72, 120, 0.82);
+        --winter-bg: rgba(16, 25, 38, 0.80);
+
+        --rainy: #4fd1a5;
+        --rainy-a: rgba(14, 56, 44, 0.82);
+        --rainy-b: rgba(22, 88, 72, 0.82);
+        --rainy-bg: rgba(15, 30, 26, 0.80);
+
+        --year: #e0a07c;
+        --year-a: rgba(62, 40, 28, 0.82);
+        --year-b: rgba(92, 62, 42, 0.82);
+        --year-bg: rgba(28, 22, 18, 0.80);
+
+        --head-1: #6fd47a;
+        --head-2: #f5b83d;
+        --head-3: #7db0f5;
+        --sow: #f0b72f;
+        --grow: #5aa84a;
+        --harvest: #ef8350;
+        --off: rgba(32, 48, 38, 0.78);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0d1711;
+      --fg: #eaf2ec;
+      --muted: #afc4b4;
+      --line: rgba(120, 214, 132, 0.18);
+      --card: rgba(18, 30, 22, 0.76);
+      --card-solid: #16231a;
+      --glass-hero: rgba(14, 24, 18, 0.68);
+
+      --summer: #f5b83d;
+      --summer-a: rgba(74, 56, 16, 0.82);
+      --summer-b: rgba(110, 84, 22, 0.82);
+      --summer-bg: rgba(26, 24, 15, 0.80);
+
+      --winter: #7db0f5;
+      --winter-a: rgba(25, 45, 74, 0.82);
+      --winter-b: rgba(38, 72, 120, 0.82);
+      --winter-bg: rgba(16, 25, 38, 0.80);
+
+      --rainy: #4fd1a5;
+      --rainy-a: rgba(14, 56, 44, 0.82);
+      --rainy-b: rgba(22, 88, 72, 0.82);
+      --rainy-bg: rgba(15, 30, 26, 0.80);
+
+      --year: #e0a07c;
+      --year-a: rgba(62, 40, 28, 0.82);
+      --year-b: rgba(92, 62, 42, 0.82);
+      --year-bg: rgba(28, 22, 18, 0.80);
+
+      --head-1: #6fd47a;
+      --head-2: #f5b83d;
+      --head-3: #7db0f5;
+      --sow: #f0b72f;
+      --grow: #5aa84a;
+      --harvest: #ef8350;
+      --off: rgba(32, 48, 38, 0.78);
+      color-scheme: dark;
+    }
+
+    /* --- 3. Base Reset & Page Wrapper --- */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      min-height: 100vh;
+      position: relative;
+      padding-block: 22px 210px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Fades page content out when "View Farm" button is active */
+    body.farm-peek .wrap {
+      opacity: 0.06;
+      pointer-events: none;
+      transform: translateY(-8px);
+    }
+
+    /* --- 4. Full-Screen Live Cartoon Farm Background & Blur --- */
+    .farm-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    body.farm-peek .farm-bg {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .farm-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+      filter: blur(2.5px);
+      transform: scale(1.02);
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Removes blur so the cartoon farm looks sharp in "View Farm" mode */
+    body.farm-peek .farm-canvas {
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    /* --- 5. Floating Bottom-Right Control Pill --- */
+   
+
+    .farm-mini-btn {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--glass-hero);
+      color: var(--fg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s, border-color 0.15s, background-color 0.15s;
+    }
+
+    .farm-mini-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--head-1);
+    }
+
+    .farm-mini-btn:focus-visible {
+      outline: 3px solid var(--head-1);
+      outline-offset: 2px;
+    }
+
+    .farm-mini-btn.active {
+      background: var(--head-1);
+      color: var(--card-solid);
+      border-color: var(--head-1);
+    }
+
+    /* --- 6. Language Switcher (English / Hindi / Punjabi) --- */
+    .lang {
+      display: flex;
+      width: max-content;
+      margin: 0 auto 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .lang button {
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 6px 18px;
+      border: 0;
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .lang button[aria-pressed="true"] {
+      background: var(--head-1);
+      color: var(--card-solid);
+      font-weight: 600;
+    }
+
+    .lang button:focus-visible {
+      outline: 3px solid var(--head-1);
+      outline-offset: -3px;
+    }
+
+    /* --- 7. Header & Search Bar --- */
+    .hero-glass {
+      max-width: 660px;
+      margin: 0 auto 18px;
+      padding: 14px 22px;
+      border-radius: 22px;
+      background: var(--glass-hero);
+      border: 1.5px solid var(--line);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      text-align: center;
+      margin: 0 0 4px;
+      font-size: 2.1rem;
+      line-height: 1.3;
+      text-wrap: balance;
+      color: var(--head-1);
+      background: linear-gradient(90deg, var(--head-1), var(--head-2), var(--head-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub {
+      text-align: center;
+      margin: 0;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .search {
+      display: block;
+      max-width: 480px;
+      margin: 0 auto 20px;
+    }
+
+    .search input {
+      width: 100%;
+      font: inherit;
+      color: var(--fg);
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 11px 18px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+    }
+
+    .search input:focus-visible {
+      outline: 3px solid var(--head-1);
+      outline-offset: 2px;
+      border-color: var(--head-1);
+    }
+
+    .search input::placeholder {
+      color: var(--muted);
+    }
+
+    /* --- 8. Season Theme Helper Classes & Picker Buttons --- */
+    .s-summer { --c: var(--summer); --a: var(--summer-a); --b: var(--summer-b); --pbg: var(--summer-bg); }
+    .s-winter { --c: var(--winter); --a: var(--winter-a); --b: var(--winter-b); --pbg: var(--winter-bg); }
+    .s-rainy  { --c: var(--rainy);  --a: var(--rainy-a);  --b: var(--rainy-b);  --pbg: var(--rainy-bg); }
+    .s-year   { --c: var(--year);   --a: var(--year-a);   --b: var(--year-b);   --pbg: var(--year-bg); }
+
+    .seasons {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .season {
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      font: inherit;
+      color: var(--fg);
+      background: linear-gradient(135deg, var(--a), var(--b));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .season:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .season:focus-visible {
+      outline: 3px solid var(--c);
+      outline-offset: 3px;
+    }
+
+    .season .ico {
+      font-size: 2rem;
+      display: block;
+    }
+
+    .season b {
+      display: block;
+      margin-top: 6px;
+      font-size: 1.05rem;
+      font-family: var(--font-head);
+    }
+
+    .season small {
+      color: var(--fg);
+      opacity: 0.78;
+    }
+
+    .season.active {
+      border-color: var(--c);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+    }
+
+    /* --- 9. Active Season Panel, Facts, Calendar & Crop Cards --- */
+    .panel {
+      margin-top: 22px;
+      border-radius: 20px;
+      padding: 24px;
+      background: var(--pbg);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--c);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+    }
+
+    .panel.neutral {
+      --c: var(--head-1);
+      --pbg: var(--card);
+    }
+
+    .panel h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-head);
+      color: var(--c);
+      font-size: 1.5rem;
+      line-height: 1.3;
+    }
+
+    .panel h2 small {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .panel > p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+
+    .fact {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .fact span {
+      display: block;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .fact b {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.95rem;
+    }
+
+    /* 12-Month Calendar Row */
+    .cal {
+      margin: 0 0 20px;
+    }
+
+    .cal-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .cal-row div {
+      text-align: center;
+      font-size: 0.72rem;
+      padding: 6px 0;
+      border-radius: 6px;
+      background: var(--off);
+      color: var(--muted);
+    }
+
+    .cal-row .s { background: var(--sow); color: #2b2100; font-weight: 600; }
+    .cal-row .g { background: var(--grow); color: #0d2608; font-weight: 600; }
+    .cal-row .h { background: var(--harvest); color: #2a0e03; font-weight: 600; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+
+    /* Tappable Crop Cards Grid */
+    .crops {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .crop {
+      text-align: left;
+      font: inherit;
+      color: var(--fg);
+      cursor: pointer;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--c);
+      border-radius: 14px;
+      padding: 14px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-width: 0;
+    }
+
+    .crop:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .crop:focus-visible {
+      outline: 3px solid var(--c);
+      outline-offset: 2px;
+    }
+
+    .crop .e {
+      display: block;
+      font-size: 1.6rem;
+    }
+
+    .crop b {
+      display: block;
+      margin-top: 4px;
+    }
+
+    .crop .hi {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .crop .tap {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--c);
+      font-weight: 600;
+    }
+
+    .crop .more {
+      display: block;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.9rem;
+    }
+
+    .crop .more[hidden] {
+      display: none;
+    }
+
+    .crop .more span {
+      display: block;
+      padding: 2px 0;
+    }
+
+    .crop .more em {
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--a);
+      color: var(--fg);
+      margin-top: 6px;
+    }
+
+    /* --- 10. Seed Calculator Section --- */
+    .calc {
+      margin-top: 34px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--head-2);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+    }
+
+    .calc h2 {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      margin: 0 0 4px;
+      text-wrap: balance;
+    }
+
+    .calc > p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 12px;
+    }
+
+    .calc-field {
+      min-width: 0;
+    }
+
+    .calc label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .calc select,
+    .calc input {
+      width: 100%;
+      font: inherit;
+      color: var(--fg);
+      background: var(--card-solid);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .calc select:focus-visible,
+    .calc input:focus-visible {
+      outline: 3px solid var(--head-2);
+      outline-offset: 2px;
+      border-color: var(--head-2);
+    }
+
+    .result {
+      margin-top: 18px;
+      border-radius: 14px;
+      background: var(--glass-hero);
+      border: 1px dashed var(--line);
+      padding: 16px;
+    }
+
+    .result .lead {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .result .big {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      line-height: 1.3;
+      color: var(--head-1);
+      margin: 2px 0 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .result ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .result li em {
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    .result .warn {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* --- 11. Farming Tips, Chips, Helpline & Footer Note --- */
+    .tips {
+      margin-top: 34px;
+    }
+
+    .tips-head {
+      max-width: 560px;
+      margin: 0 auto 16px;
+      padding: 14px 20px;
+      border-radius: 20px;
+      background: var(--glass-hero);
+      border: 1.5px solid var(--line);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .tips h2 {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      margin: 0 0 4px;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .tips .tips-head > p {
+      text-align: center;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      font: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--fg);
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 16px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .chip:focus-visible {
+      outline: 3px solid var(--head-1);
+      outline-offset: 2px;
+    }
+
+    .chip.on {
+      background: var(--head-1);
+      border-color: var(--head-1);
+      color: var(--card-solid);
+      font-weight: 600;
+    }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .tip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      min-width: 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    }
+
+    .tip .ti {
+      font-size: 1.5rem;
+      display: block;
+    }
+
+    .tip h3 {
+      font-family: var(--font-head);
+      font-size: 1.02rem;
+      margin: 6px 0 4px;
+    }
+
+    .tip p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .tip .cat {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--head-1);
+      font-weight: 600;
+    }
+
+    .help-box {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-left: 5px solid var(--head-2);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    }
+
+    .help-box b {
+      font-family: var(--font-head);
+    }
+
+    .help-box p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .help-box .num {
+      color: var(--fg);
+      font-weight: 600;
+      user-select: all;
+    }
+
+    .note {
+      margin: 22px auto 0;
+      max-width: 600px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--glass-hero);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* --- 12. Responsive Breakpoints & Reduced Motion --- */
+    @media (max-width: 760px) {
+      .seasons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 1.55rem;
+      }
+      .crops {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .panel {
+        padding: 18px;
+      }
+      .cal-row div {
+        font-size: 0.62rem;
+      }
+      .lang button {
+        padding: 6px 12px;
+        font-size: 0.84rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .season,
+      .crop,
+      .wrap,
+      .farm-canvas,
+      .farm-mini-btn {
+        transition: none;
+      }
+      .season:hover,
+      .crop:hover,
+      .farm-mini-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-Screen Live Blurred Cartoon Farm Background -->
+  <div class="farm-bg" aria-hidden="true">
+    <canvas id="farmCanvas" class="farm-canvas"></canvas>
+  </div>
+
+  <!-- Main Website Content -->
+  <div class="wrap">
+    <!-- Language Switcher: English / Hindi / Punjabi -->
+    <div class="lang" role="group" aria-label="Language / भाषा / ਭਾਸ਼ਾ">
+      <button type="button" data-lang="0">English</button>
+      <button type="button" data-lang="1">हिन्दी</button>
+      <button type="button" data-lang="2">ਪੰਜਾਬੀ</button>
+    </div>
+
+    <!-- Header -->
+    <header class="hero-glass">
+      <h1 data-t="h1"></h1>
+      <p class="sub" data-t="sub"></p>
+    </header>
+
+    <!-- Search Bar -->
+    <label class="search">
+      <input type="search" id="q" autocomplete="off">
+    </label>
+
+    <!-- Season Picker & Crop Details Panel -->
+    <div class="seasons" id="seasons"></div>
+    <div class="panel s-summer" id="panel"></div>
+
+    <!-- Seed Calculator Section -->
+    <section class="calc" aria-labelledby="calc-h">
+      <h2 id="calc-h" data-t="calcH"></h2>
+      <p data-t="calcP"></p>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="cropSel" data-t="lblCrop"></label>
+          <select id="cropSel"></select>
+        </div>
+        <div class="calc-field">
+          <label for="areaIn" data-t="lblArea"></label>
+          <input id="areaIn" type="number" inputmode="decimal" min="0" step="any" value="1">
+        </div>
+        <div class="calc-field">
+          <label for="unitSel" data-t="lblUnit"></label>
+          <select id="unitSel"></select>
+        </div>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </section>
+
+    <!-- Farming Tips Section -->
+    <section class="tips" aria-labelledby="tips-h">
+      <div class="tips-head">
+        <h2 id="tips-h" data-t="tipsH"></h2>
+        <p data-t="tipsP"></p>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="tip-grid" id="tipGrid"></div>
+      <div class="help-box">
+        <b data-t="helpH"></b>
+        <p data-t="helpP" data-html></p>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <p class="note" data-t="note"></p>
+  </div>
+
+  <!-- Floating Bottom-Right Cartoon Background Controls -->
+  <div class="farm-mini-ctrl" role="group" aria-label="Farm animation controls">
+    <button type="button" class="farm-mini-btn" id="btnPeek" aria-pressed="false"></button>
+    <button type="button" class="farm-mini-btn" id="btnRain"></button>
+    <button type="button" class="farm-mini-btn" id="btnPlay" aria-pressed="false"></button>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       Kisan Help Crop Seasons - Complete JavaScript
+       Languages: L = 0 (English), L = 1 (हिन्दी), L = 2 (ਪੰਜਾਬੀ)
+       Features: Crop Seasons, 12-Month Calendar, Search, Seed Calculator,
+       Farming Tips, and Full-Screen Interactive Storybook Farm Canvas Animation
+       ========================================================================== */
+
+    let L = 0;
+    try {
+      const savedLang = localStorage.getItem("kisan-lang");
+      if (savedLang === "1" || savedLang === "2") L = Number(savedLang);
+    } catch (e) {}
+
+    const UI = {
+      h1: ["Crops by Season", "मौसम के हिसाब से फसलें", "ਮੌਸਮ ਦੇ ਹਿਸਾਬ ਨਾਲ ਫ਼ਸਲਾਂ"],
+      sub: [
+        "Pick a season, then tap a crop to see its details",
+        "मौसम चुनिए, फिर किसी फसल पर टैप करके उसकी जानकारी देखिए",
+        "ਮੌਸਮ ਚੁਣੋ, ਫਿਰ ਕਿਸੇ ਫ਼ਸਲ 'ਤੇ ਟੈਪ ਕਰਕੇ ਉਸ ਦੀ ਜਾਣਕਾਰੀ ਵੇਖੋ"
+      ],
+      ph: [
+        "Search a crop, e.g. Wheat, गेहूं or ਕਣਕ",
+        "फसल खोजिए, जैसे गेहूं, Wheat या ਕਣਕ",
+        "ਫ਼ਸਲ ਲੱਭੋ, ਜਿਵੇਂ ਕਣਕ, गेहूं ਜਾਂ Wheat"
+      ],
+      calcH: ["Seed Calculator", "बीज कैलकुलेटर", "ਬੀਜ ਕੈਲਕੁਲੇਟਰ"],
+      calcP: [
+        "Choose a crop and your land size to see how much seed or how many plants you need.",
+        "फसल और ज़मीन का माप चुनिए। आपको कितना बीज या कितने पौधे चाहिए, यहाँ दिख जाएगा।",
+        "ਫ਼ਸਲ ਅਤੇ ਜ਼ਮੀਨ ਦਾ ਨਾਪ ਚੁਣੋ। ਤੁਹਾਨੂੰ ਕਿੰਨਾ ਬੀਜ ਜਾਂ ਕਿੰਨੇ ਬੂਟੇ ਚਾਹੀਦੇ ਹਨ, ਇੱਥੇ ਦਿਖਾਈ ਦੇਵੇਗਾ।"
+      ],
+      lblCrop: ["Crop", "फसल", "ਫ਼ਸਲ"],
+      lblArea: ["Land size", "ज़मीन", "ਜ਼ਮੀਨ ਦਾ ਰਕਬਾ"],
+      lblUnit: ["Unit", "माप", "ਇਕਾਈ (ਨਾਪ)"],
+      tipsH: ["Farming Tips & Tricks", "किसान के लिए टिप्स और ट्रिक्स", "ਕਿਸਾਨਾਂ ਲਈ ਟਿਪਸ ਅਤੇ ਨੁਕਤੇ"],
+      tipsP: [
+        "Small but useful things to know for your farm",
+        "खेती में काम आने वाली छोटी मगर ज़रूरी बातें",
+        "ਖੇਤੀ ਵਿੱਚ ਕੰਮ ਆਉਣ ਵਾਲੀਆਂ ਛੋਟੀਆਂ ਪਰ ਜ਼ਰੂਰੀ ਗੱਲਾਂ"
+      ],
+      helpH: ["Where to get help", "मदद कहाँ से मिलेगी", "ਮਦਦ ਕਿੱਥੋਂ ਮਿਲੇਗੀ"],
+      helpP: [
+        "Kisan Call Centre (free helpline): <span class=\"num\">1800-180-1551</span>. You can also ask your nearest Krishi Vigyan Kendra (KVK) for advice on crops and pests.",
+        "किसान कॉल सेंटर (मुफ़्त हेल्पलाइन): <span class=\"num\">1800-180-1551</span>। अपने नज़दीकी कृषि विज्ञान केंद्र (केवीके) से भी फसल और कीट की सलाह ले सकते हैं।",
+        "ਕਿਸਾਨ ਕਾਲ ਸੈਂਟਰ (ਮੁਫ਼ਤ ਹੈਲਪਲਾਈਨ): <span class=\"num\">1800-180-1551</span>। ਤੁਸੀਂ ਆਪਣੇ ਨੇੜਲੇ ਕ੍ਰਿਸ਼ੀ ਵਿਗਿਆਨ ਕੇਂਦਰ (KVK) ਤੋਂ ਵੀ ਫ਼ਸਲਾਂ ਅਤੇ ਕੀੜਿਆਂ ਬਾਰੇ ਸਲਾਹ ਲੈ ਸਕਦੇ ਹੋ।"
+      ],
+      note: [
+        "Timings and days are approximate. They can vary with your area, soil and variety.",
+        "समय और दिन अंदाज़ा हैं। आपके इलाके, मिट्टी और किस्म के हिसाब से बदल सकते हैं।",
+        "ਸਮਾਂ ਅਤੇ ਦਿਨ ਅੰਦਾਜ਼ਨ ਹਨ। ਇਹ ਤੁਹਾਡੇ ਇਲਾਕੇ, ਮਿੱਟੀ ਅਤੇ ਕਿਸਮ ਦੇ ਹਿਸਾਬ ਨਾਲ ਬਦਲ ਸਕਦੇ ਹਨ।"
+      ]
+    };
+
+    const U2 = {
+      sow: ["Sowing", "बुवाई", "ਬਿਜਾਈ"],
+      harv: ["Harvest", "कटाई", "ਵਾਢੀ / ਤੁੜਾਈ"],
+      water: ["Water", "पानी", "ਪਾਣੀ"],
+      grow: ["Crop growing", "फसल बढ़ती है", "ਫ਼ਸਲ ਵਧਦੀ ਹੈ"],
+      temp: ["Temperature", "तापमान", "ਤਾਪਮਾਨ"],
+      tap: ["Tap to see details", "टैप करके देखिए", "ਵੇਰਵਾ ਵੇਖਣ ਲਈ ਟੈਪ ਕਰੋ"],
+      close: ["Close", "बंद करें", "ਬੰਦ ਕਰੋ"],
+      sres: ["Search results", "खोज परिणाम", "ਖੋਜ ਨਤੀਜੇ"],
+      none: [
+        "No crop found with that name. Try another name.",
+        "इस नाम की कोई फसल नहीं मिली। कोई दूसरा नाम आज़माइए।",
+        "ਇਸ ਨਾਮ ਦੀ ਕੋਈ ਫ਼ਸਲ ਨਹੀਂ ਮਿਲੀ। ਕੋਈ ਹੋਰ ਨਾਮ ਅਜ਼ਮਾਓ।"
+      ],
+      perAcre: ["For one acre (killa):", "एक किल्ले (एकड़) के लिए:", "ਇੱਕ ਕਿੱਲੇ (ਏਕੜ) ਲਈ:"],
+      per1000: ["For 1,000 sq ft:", "1000 वर्ग फुट के लिए:", "1,000 ਵਰਗ ਫੁੱਟ ਲਈ:"],
+      heed: ["Note:", "ध्यान दें:", "ਧਿਆਨ ਦਿਓ:"],
+      empty: [
+        "Enter the land size, for example 1 or 2.5.",
+        "ज़मीन का माप लिखिए, जैसे 1 या 2.5।",
+        "ਜ਼ਮੀਨ ਦਾ ਨਾਪ ਲਿਖੋ, ਜਿਵੇਂ 1 ਜਾਂ 2.5।"
+      ],
+      warn: [
+        "These are estimates. They can vary a little with variety, sowing method and soil. The size of a bigha differs from state to state, so convert it to sq ft before entering.",
+        "यह अंदाज़ा है। किस्म, बुवाई के तरीके और मिट्टी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है। बीघे का माप हर राज्य में अलग होता है, इसलिए उसे वर्ग फुट में बदलकर डालिए।",
+        "ਇਹ ਅੰਦਾਜ਼ਾ ਹੈ। ਕਿਸਮ, ਬਿਜਾਈ ਦੇ ਢੰਗ ਅਤੇ ਮਿੱਟੀ ਦੇ ਹਿਸਾਬ ਨਾਲ ਥੋੜ੍ਹਾ ਫ਼ਰਕ ਪੈ ਸਕਦਾ ਹੈ। ਵਿੱਘੇ ਦਾ ਨਾਪ ਹਰ ਸੂਬੇ ਵਿੱਚ ਵੱਖਰਾ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਉਸਨੂੰ ਵਰਗ ਫੁੱਟ ਵਿੱਚ ਬਦਲ ਕੇ ਪਾਓ।"
+      ]
+    };
+
+    const FARM_TXT = {
+      peekOn: ["👁️ View Farm", "👁️ खेत देखें", "👁️ ਖੇਤ ਵੇਖੋ"],
+      peekOff: ["↩️ Back to Site", "↩️ वेबसाइट देखें", "↩️ ਵਾਪਸ ਜਾਓ"],
+      rain: ["🌧️ Rain", "🌧️ बारिश", "🌧️ ਮੀਂਹ"],
+      pause: ["⏸ Pause", "⏸ रोकें", "⏸ ਰੋਕੋ"],
+      play: ["▶ Play", "▶ चलाएं", "▶ ਚਲਾਓ"],
+      moo: ["Mooo! 🐂", "हम्बा! 🐂", "ਮਾਂ... ਹੰਬਾ! 🐂"],
+      woof: ["Woof! 🐕", "भौं-भौं! 🐕", "ਭੌਂ-ਭੌਂ! 🐕"],
+      shower: ["Refreshing rain! 🌧️", "ठंडी बारिश! 🌧️", "ਠੰਢਾ ਮੀਂਹ! 🌧️"],
+      sparkle: ["Healthy crops! 🌱", "लहलहाती फसल! 🌱", "ਹਰੀ-ਭਰੀ ਫ਼ਸਲ! 🌱"]
+    };
+
+    const MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MON_HI = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+    const MON_PA = ["ਜਨਵਰੀ", "ਫ਼ਰਵਰੀ", "ਮਾਰਚ", "ਅਪ੍ਰੈਲ", "ਮਈ", "ਜੂਨ", "ਜੁਲਾਈ", "ਅਗਸਤ", "ਸਤੰਬਰ", "ਅਕਤੂਬਰ", "ਨਵੰਬਰ", "ਦਸੰਬਰ"];
+    const MON_HI_SHORT = ["जन", "फर", "मा", "अप", "मई", "जू", "जुल", "अग", "सि", "अक", "नव", "दिस"];
+    const MON_PA_SHORT = ["ਜਨ", "ਫ਼ਰ", "ਮਾਰ", "ਅਪ੍ਰੈ", "ਮਈ", "ਜੂਨ", "ਜੁਲਾ", "ਅਗ", "ਸਤੰ", "ਅਕ", "ਨਵੰ", "ਦਸੰ"];
+
+    const M = (a, b) => {
+      const ia = MON_EN.indexOf(a);
+      if (!b) return [a, MON_HI[ia], MON_PA[ia]];
+      const ib = MON_EN.indexOf(b);
+      return [a + " – " + b, MON_HI[ia] + " – " + MON_HI[ib], MON_PA[ia] + " – " + MON_PA[ib]];
+    };
+    const D = (a, b) => [
+      a + "–" + b + " days after sowing",
+      a + "–" + b + " दिन बाद",
+      "ਬਿਜਾਈ ਤੋਂ " + a + "–" + b + " ਦਿਨ ਬਾਅਦ"
+    ];
+    const Yr = (a, b) => [
+      a + "–" + b + " years after planting",
+      a + "–" + b + " साल बाद",
+      "ਲਾਉਣ ਤੋਂ " + a + "–" + b + " ਸਾਲ ਬਾਅਦ"
+    ];
+    const Mn = (a, b) => [
+      a + "–" + b + " months after planting",
+      a + "–" + b + " महीने बाद",
+      "ਲਾਉਣ ਤੋਂ " + a + "–" + b + " ਮਹੀਨੇ ਬਾਅਦ"
+    ];
+    const WK = ["Low", "कम", "ਘੱਟ"];
+    const WM = ["Medium", "मध्यम", "ਦਰਮਿਆਨਾ"];
+    const WZ = ["High", "ज़्यादा", "ਵੱਧ"];
+
+    // crop format: [emoji, english, hindi, punjabi, sowing[3], harvest[3], water[3]]
+    const data = {
+      summer: {
+        cls: "s-summer", ico: "☀️",
+        name: ["Summer Crops", "गर्मी की फसलें", "ਗਰਮੀ ਦੀਆਂ ਫ਼ਸਲਾਂ"],
+        tag: ["Summer (Zaid)", "जायद", "ਜ਼ਾਇਦ"],
+        months: ["March – June", "मार्च – जून", "ਮਾਰਚ – ਜੂਨ"],
+        note: [
+          "Crops grown in the hot season. They need less time and more water.",
+          "गर्मी के मौसम में उगने वाली फसलें, जिन्हें कम समय और ज़्यादा पानी चाहिए।",
+          "ਗਰਮੀ ਦੇ ਮੌਸਮ ਵਿੱਚ ਹੋਣ ਵਾਲੀਆਂ ਫ਼ਸਲਾਂ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਘੱਟ ਸਮਾਂ ਅਤੇ ਵੱਧ ਪਾਣੀ ਚਾਹੀਦਾ ਹੈ।"
+        ],
+        facts: [
+          [U2.temp, ["25 – 40°C", "25 – 40°C", "25 – 40°C"]],
+          [U2.sow, ["March – April", "मार्च – अप्रैल", "ਮਾਰਚ – ਅਪ੍ਰੈਲ"]],
+          [U2.harv, ["May – June", "मई – जून", "ਮਈ – ਜੂਨ"]],
+          [U2.water, ["Irrigation needed", "सिंचाई ज़रूरी", "ਸਿੰਚਾਈ ਜ਼ਰੂਰੀ"]]
+        ],
+        cal: "nnsshhnnnnnn",
+        crops: [
+          ["🍉", "Watermelon", "तरबूज", "ਤਰਬੂਜ਼ (ਹਦਵਾਣਾ)", M("Feb", "Mar"), D(80, 100), WM],
+          ["🍈", "Muskmelon", "खरबूजा", "ਖ਼ਰਬੂਜ਼ਾ", M("Feb", "Mar"), D(80, 90), WM],
+          ["🥒", "Cucumber", "खीरा", "ਖੀਰਾ", M("Feb", "Mar"), D(60, 70), WZ],
+          ["🥬", "Bitter Gourd", "करेला", "ਕਰੇਲਾ", M("Feb", "Mar"), D(60, 70), WM],
+          ["🥒", "Bottle Gourd", "लौकी", "ਘੀਆ (ਕੱਦੂ)", M("Feb", "Mar"), D(60, 75), WM],
+          ["🎃", "Pumpkin", "कद्दू", "ਹਲਵਾ ਕੱਦੂ (ਪੇਠਾ)", M("Feb", "Mar"), D(90, 120), WM],
+          ["🌱", "Moong (summer)", "मूंग", "ਸੱਠੀ ਮੂੰਗੀ", M("Mar", "Apr"), D(60, 65), WK],
+          ["🌻", "Sunflower", "सूरजमुखी", "ਸੂਰਜਮੁਖੀ", M("Feb", "Mar"), D(90, 110), WM],
+          ["🌽", "Fodder Maize", "चारा मक्का", "ਚਾਰਾ ਮੱਕੀ", M("Mar", "Apr"), D(50, 60), WM]
+        ]
+      },
+      winter: {
+        cls: "s-winter", ico: "❄️",
+        name: ["Winter Crops", "सर्दी की फसलें", "ਸਰਦੀ ਦੀਆਂ ਫ਼ਸਲਾਂ"],
+        tag: ["Winter (Rabi)", "रबी", "ਹਾੜ੍ਹੀ"],
+        months: ["October – March", "अक्टूबर – मार्च", "ਅਕਤੂਬਰ – ਮਾਰਚ"],
+        note: [
+          "Sown in the cold months and harvested as the heat arrives.",
+          "ये सर्दी में बोई जाती हैं और गर्मी आने पर काटी जाती हैं।",
+          "ਇਹ ਸਰਦੀ ਵਿੱਚ ਬੀਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਅਤੇ ਗਰਮੀ ਆਉਣ 'ਤੇ ਵੱਢੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।"
+        ],
+        facts: [
+          [U2.temp, ["10 – 25°C", "10 – 25°C", "10 – 25°C"]],
+          [U2.sow, ["October – December", "अक्टूबर – दिसंबर", "ਅਕਤੂਬਰ – ਦਸੰਬਰ"]],
+          [U2.harv, ["March – April", "मार्च – अप्रैल", "ਮਾਰਚ – ਅਪ੍ਰੈਲ"]],
+          [U2.water, ["Low to medium", "कम से मध्यम", "ਘੱਟ ਤੋਂ ਦਰਮਿਆਨਾ"]]
+        ],
+        cal: "gghhnnnnnsss",
+        crops: [
+          ["🌾", "Wheat", "गेहूं", "ਕਣਕ", M("Nov"), M("Mar", "Apr"), WM],
+          ["🌾", "Barley", "जौ", "ਜੌਂ", M("Nov"), M("Mar", "Apr"), WK],
+          ["🌼", "Mustard", "सरसों", "ਸਰ੍ਹੋਂ", M("Oct"), M("Feb", "Mar"), WK],
+          ["🫘", "Chickpea / Gram", "चना", "ਛੋਲੇ", M("Oct", "Nov"), M("Mar", "Apr"), WK],
+          ["🫛", "Peas", "मटर", "ਮਟਰ", M("Oct", "Nov"), ["60–100 days after sowing (green pods)", "60–100 दिन बाद (हरी फली)", "60–100 ਦਿਨ ਬਾਅਦ (ਹਰੀਆਂ ਫ਼ਲੀਆਂ)"], WM],
+          ["🫘", "Lentil", "मसूर", "ਮਸਰ", M("Oct", "Nov"), M("Mar"), WK],
+          ["🥔", "Potato", "आलू", "ਆਲੂ", M("Oct", "Nov"), M("Jan", "Feb"), WM],
+          ["🌿", "Linseed", "अलसी", "ਅਲਸੀ", M("Oct", "Nov"), M("Mar", "Apr"), WK],
+          ["🌿", "Berseem", "बरसीम", "ਬਰਸੀਮ", M("Oct", "Nov"), ["Cut every 25–30 days", "हर 25–30 दिन में कटाई", "ਹਰ 25–30 ਦਿਨ ਬਾਅਦ ਕਟਾਈ"], WZ]
+        ]
+      },
+      rainy: {
+        cls: "s-rainy", ico: "🌧️",
+        name: ["Rainy Crops", "बरसात की फसलें", "ਬਰਸਾਤ ਦੀਆਂ ਫ਼ਸਲਾਂ"],
+        tag: ["Rainy (Kharif)", "खरीफ", "ਸਾਉਣੀ"],
+        months: ["June – October", "जून – अक्टूबर", "ਜੂਨ – ਅਕਤੂਬਰ"],
+        note: [
+          "Sown with the monsoon rains.",
+          "ये मानसून की बारिश के साथ बोई जाती हैं।",
+          "ਇਹ ਮਾਨਸੂਨ ਦੀ ਬਾਰਿਸ਼ ਦੇ ਨਾਲ ਬੀਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।"
+        ],
+        facts: [
+          [U2.temp, ["25 – 35°C", "25 – 35°C", "25 – 35°C"]],
+          [U2.sow, ["June – July", "जून – जुलाई", "ਜੂਨ – ਜੁਲਾਈ"]],
+          [U2.harv, ["September – October", "सितंबर – अक्टूबर", "ਸਤੰਬਰ – ਅਕਤੂਬਰ"]],
+          [U2.water, ["Monsoon rain", "मानसून की बारिश", "ਮਾਨਸੂਨ ਦਾ ਮੀਂਹ"]]
+        ],
+        cal: "nnnnnssghhnn",
+        crops: [
+          ["🌾", "Rice / Paddy", "धान", "ਝੋਨਾ", ["Jun – Jul (transplanting)", "जून – जुलाई (रोपाई)", "ਜੂਨ – ਜੁਲਾਈ (ਲੁਆਈ)"], M("Oct", "Nov"), WZ],
+          ["🌽", "Maize", "मक्का", "ਮੱਕੀ", M("Jun", "Jul"), M("Sep", "Oct"), WM],
+          ["☁️", "Cotton", "कपास", "ਨਰਮਾ / ਕਪਾਹ", M("May", "Jun"), ["Oct – Dec (picking)", "अक्टूबर – दिसंबर (चुनाई)", "ਅਕਤੂਬਰ – ਦਸੰਬਰ (ਚੁਗਾਈ)"], WM],
+          ["🌾", "Bajra", "बाजरा", "ਬਾਜਰਾ", M("Jun", "Jul"), M("Sep", "Oct"), WK],
+          ["🌾", "Jowar", "ज्वार", "ਜਵਾਰ (ਚਰੀ)", M("Jun", "Jul"), M("Oct"), WK],
+          ["🫘", "Soybean", "सोयाबीन", "ਸੋਇਆਬੀਨ", M("Jun", "Jul"), M("Sep", "Oct"), WM],
+          ["🥜", "Groundnut", "मूंगफली", "ਮੂੰਗਫਲੀ", M("Jun", "Jul"), M("Oct"), WM],
+          ["🫘", "Arhar / Tur", "अरहर", "ਅਰਹਰ", M("Jun", "Jul"), M("Dec", "Jan"), WK],
+          ["🫘", "Urad", "उड़द", "ਮਾਂਹ", M("Jun", "Jul"), M("Sep", "Oct"), WK]
+        ]
+      },
+      year: {
+        cls: "s-year", ico: "🌳",
+        name: ["Year-round Crops", "सालभर की फसलें", "ਸਾਲਭਰ ਦੀਆਂ ਫ਼ਸਲਾਂ"],
+        tag: ["Year-round (Perennial)", "बारहमासी", "ਬਾਰ੍ਹਾਂਮਾਸੀ"],
+        months: ["All seasons", "सभी मौसम", "ਸਾਰੇ ਮੌਸਮ"],
+        note: [
+          "Long-duration or all-year crops and trees.",
+          "लंबे समय की या साल भर चलने वाली फसलें और पेड़।",
+          "ਲੰਬੇ ਸਮੇਂ ਦੀਆਂ ਜਾਂ ਸਾਰਾ ਸਾਲ ਚੱਲਣ ਵਾਲੀਆਂ ਫ਼ਸਲਾਂ ਅਤੇ ਰੁੱਖ।"
+        ],
+        facts: [
+          [U2.temp, ["Depends on the crop", "फसल के अनुसार", "ਫ਼ਸਲ ਦੇ ਅਨੁਸਾਰ"]],
+          [U2.sow, ["Depends on the crop", "फसल के अनुसार", "ਫ਼ਸਲ ਦੇ ਅਨੁਸਾਰ"]],
+          [U2.harv, ["Several times or all year", "कई बार / साल भर", "ਕਈ ਵਾਰ / ਸਾਰਾ ਸਾਲ"]],
+          [U2.water, ["Mostly regular", "ज़्यादातर नियमित", "ਜ਼ਿਆਦਾਤਰ ਨਿਯਮਿਤ"]]
+        ],
+        cal: "gggggggggggg",
+        crops: [
+          ["🎋", "Sugarcane", "गन्ना", "ਗੰਨਾ", ["Feb – Mar or Oct", "फ़रवरी – मार्च या अक्टूबर", "ਫ਼ਰਵਰੀ – ਮਾਰਚ ਜਾਂ ਅਕਤੂਬਰ"], Mn(10, 12), WZ],
+          ["🍌", "Banana", "केला", "ਕੇਲਾ", ["Feb – Mar or Jun – Jul", "फ़रवरी – मार्च या जून – जुलाई", "ਫ਼ਰਵਰੀ – ਮਾਰਚ ਜਾਂ ਜੂਨ – ਜੁਲਾਈ"], Mn(12, 14), WZ],
+          ["🍈", "Papaya", "पपीता", "ਪਪੀਤਾ", ["Feb – Mar or Sep – Oct", "फ़रवरी – मार्च या सितंबर – अक्टूबर", "ਫ਼ਰਵਰੀ – ਮਾਰਚ ਜਾਂ ਸਤੰਬਰ – ਅਕਤੂਬਰ"], Mn(9, 12), WM],
+          ["🥭", "Mango", "आम", "ਅੰਬ", ["Jul – Aug (sapling)", "जुलाई – अगस्त (पौधा)", "ਜੁਲਾਈ – ਅਗਸਤ (ਬੂਟਾ)"], ["3–5 years after planting, Apr – Jul", "3–5 साल बाद, अप्रैल – जुलाई", "3–5 ਸਾਲ ਬਾਅਦ, ਅਪ੍ਰੈਲ – ਜੁਲਾਈ"], WM],
+          ["🍐", "Guava", "अमरूद", "ਅਮਰੂਦ", ["Jul – Aug (sapling)", "जुलाई – अगस्त (पौधा)", "ਜੁਲਾਈ – ਅਗਸਤ (ਬੂਟਾ)"], Yr(2, 3), WM],
+          ["🍋", "Lemon", "नींबू", "ਨਿੰਬੂ", ["Jul – Aug (sapling)", "जुलाई – अगस्त (पौधा)", "ਜੁਲਾਈ – ਅਗਸਤ (ਬੂਟਾ)"], Yr(3, 4), WM],
+          ["🥥", "Coconut", "नारियल", "ਨਾਰੀਅਲ", ["Rainy season", "बारिश का मौसम", "ਬਰਸਾਤ ਦਾ ਮੌਸਮ"], Yr(4, 7), WZ],
+          ["🌿", "Napier Grass", "नेपियर घास", "ਨੇਪੀਅਰ ਘਾਹ", M("Feb", "Jul"), ["Cut every 40–60 days", "हर 40–60 दिन में कटाई", "ਹਰ 40–60 ਦਿਨ ਬਾਅਦ ਕਟਾਈ"], WZ],
+          ["🍵", "Tea / Coffee", "चाय / कॉफी", "ਚਾਹ / ਕੌਫ਼ੀ", ["Hill areas", "पहाड़ी इलाका", "ਪਹਾੜੀ ਇਲਾਕਾ"], Yr(3, 4), WZ]
+        ]
+      }
+    };
+
+    // Seed or planting rate per 1 acre: [min, max, unit, note[3] | null]
+    const SEED = {
+      "Watermelon": [1, 1.5, "kg", ["Based on direct seeding.", "सीधे बीज के हिसाब से।", "ਸਿੱਧੀ ਬਿਜਾਈ ਦੇ ਹਿਸਾਬ ਨਾਲ।"]],
+      "Muskmelon": [0.5, 1, "kg", null],
+      "Cucumber": [1, 1.5, "kg", null],
+      "Bitter Gourd": [2, 2.5, "kg", null],
+      "Bottle Gourd": [1.5, 2, "kg", null],
+      "Pumpkin": [1, 1.5, "kg", null],
+      "Moong (summer)": [12, 15, "kg", ["For summer moong. Rainy-season moong needs 6–8 kg.", "गर्मी की मूंग के हिसाब से। बारिश वाली मूंग में 6–8 किलो लगता है।", "ਸੱਠੀ ਮੂੰਗੀ ਦੇ ਹਿਸਾਬ ਨਾਲ। ਸਾਉਣੀ ਦੀ ਮੂੰਗੀ ਵਿੱਚ 6–8 ਕਿਲੋ ਲੱਗਦਾ ਹੈ।"]],
+      "Sunflower": [2, 2.5, "kg", ["For hybrid seed.", "हाइब्रिड बीज के हिसाब से।", "ਹਾਈਬ੍ਰਿਡ ਬੀਜ ਦੇ ਹਿਸਾਬ ਨਾਲ।"]],
+      "Fodder Maize": [30, 40, "kg", ["Dense sowing for fodder.", "चारे के लिए घनी बुवाई।", "ਚਾਰੇ ਲਈ ਸੰਘਣੀ ਬਿਜਾਈ।"]],
+      "Wheat": [40, 50, "kg", ["Less with a seed drill, more when broadcast.", "सीड ड्रिल से कम, छिड़काव से बुवाई में ज़्यादा लगता है।", "ਡਰਿੱਲ ਨਾਲ ਘੱਟ, ਛੱਟੇ ਨਾਲ ਬਿਜਾਈ ਵਿੱਚ ਵੱਧ ਲੱਗਦਾ ਹੈ।"]],
+      "Barley": [35, 40, "kg", null],
+      "Mustard": [1.5, 2, "kg", null],
+      "Chickpea / Gram": [15, 20, "kg", ["For desi chickpea. Kabuli chickpea needs more.", "देसी चने के हिसाब से। काबुली चने में ज़्यादा लगता है।", "ਦੇਸੀ ਛੋਲਿਆਂ ਦੇ ਹਿਸਾਬ ਨਾਲ। ਕਾਬੁਲੀ ਛੋਲਿਆਂ ਵਿੱਚ ਵੱਧ ਲੱਗਦਾ ਹੈ।"]],
+      "Peas": [40, 45, "kg", null],
+      "Lentil": [12, 15, "kg", null],
+      "Potato": [800, 1000, "kg", ["Weight of seed potatoes (tubers).", "बीज के आलू (कंद) का वज़न।", "ਬੀਜ ਵਾਲੇ ਆਲੂਆਂ ਦਾ ਭਾਰ।"]],
+      "Linseed": [10, 12, "kg", null],
+      "Berseem": [8, 10, "kg", null],
+      "Rice / Paddy": [8, 10, "kg", ["Seed for the nursery, which is later transplanted.", "नर्सरी के लिए बीज। इसी से रोपाई होती है।", "ਪਨੀਰੀ ਲਈ ਬੀਜ। ਇਸੇ ਤੋਂ ਬਾਅਦ ਵਿੱਚ ਲੁਆਈ ਹੁੰਦੀ ਹੈ।"]],
+      "Maize": [8, 10, "kg", ["For hybrid seed.", "हाइब्रिड बीज के हिसाब से।", "ਹਾਈਬ੍ਰਿਡ ਬੀਜ ਦੇ ਹਿਸਾਬ ਨਾਲ।"]],
+      "Cotton": [0.45, 0.5, "kg", ["Based on a 450 g packet of Bt hybrid seed.", "बीटी हाइब्रिड के 450 ग्राम के पैकेट के हिसाब से।", "ਬੀਟੀ ਹਾਈਬ੍ਰਿਡ ਦੇ 450 ਗ੍ਰਾਮ ਪੈਕੇਟ ਦੇ ਹਿਸਾਬ ਨਾਲ।"]],
+      "Bajra": [1.5, 2, "kg", null],
+      "Jowar": [3, 4, "kg", ["For grain. Fodder sorghum needs more seed.", "दाने के लिए। चारे की ज्वार में ज़्यादा बीज लगता है।", "ਦਾਣਿਆਂ ਲਈ। ਚਾਰੇ ਵਾਲੀ ਚਰੀ ਵਿੱਚ ਵੱਧ ਬੀਜ ਲੱਗਦਾ ਹੈ।"]],
+      "Soybean": [25, 30, "kg", null],
+      "Groundnut": [35, 40, "kg", ["Weight of shelled kernels.", "छिलके के बिना दाने (गुठली) का वज़न।", "ਛਿਲਕੇ ਤੋਂ ਬਿਨਾਂ ਗਿਰੀਆਂ ਦਾ ਭਾਰ।"]],
+      "Arhar / Tur": [6, 8, "kg", null],
+      "Urad": [6, 8, "kg", null],
+      "Sugarcane": [3000, 3500, "kg", ["Weight of three-bud cane pieces (setts).", "गन्ने के टुकड़ों (तीन आँख वाले) का वज़न।", "ਗੰਨੇ ਦੀਆਂ ਤਿੰਨ ਅੱਖਾਂ ਵਾਲੀਆਂ ਪੋਰੀਆਂ ਦਾ ਭਾਰ।"]],
+      "Banana": [1000, 1250, "plants", ["At 1.8 m x 1.8 m to 2 m x 2 m spacing.", "1.8 मी x 1.8 मी से 2 मी x 2 मी की दूरी पर।", "1.8 ਮੀ x 1.8 ਮੀ ਤੋਂ 2 ਮੀ x 2 ਮੀ ਦੇ ਫ਼ਾਸਲੇ 'ਤੇ।"]],
+      "Papaya": [1000, 1250, "plants", ["At 1.8 m x 1.8 m to 2 m x 2 m spacing.", "1.8 मी x 1.8 मी से 2 मी x 2 मी की दूरी पर।", "1.8 ਮੀ x 1.8 ਮੀ ਤੋਂ 2 ਮੀ x 2 ਮੀ ਦੇ ਫ਼ਾਸਲੇ 'ਤੇ।"]],
+      "Mango": [40, 40, "plants", ["At 10 m x 10 m spacing.", "10 मी x 10 मी की दूरी पर।", "10 ਮੀ x 10 ਮੀ ਦੇ ਫ਼ਾਸਲੇ 'ਤੇ।"]],
+      "Guava": [100, 112, "plants", ["At 6 m x 6 m spacing.", "6 मी x 6 मी की दूरी पर।", "6 ਮੀ x 6 ਮੀ ਦੇ ਫ਼ਾਸਲੇ 'ਤੇ।"]],
+      "Lemon": [112, 160, "plants", ["At 5 m x 5 m to 6 m x 6 m spacing.", "5 मी x 5 मी से 6 मी x 6 मी की दूरी पर।", "5 ਮੀ x 5 ਮੀ ਤੋਂ 6 ਮੀ x 6 ਮੀ ਦੇ ਫ਼ਾਸਲੇ 'ਤੇ।"]],
+      "Coconut": [72, 72, "plants", ["At 7.5 m x 7.5 m spacing.", "7.5 मी x 7.5 मी की दूरी पर।", "7.5 ਮੀ x 7.5 ਮੀ ਦੇ ਫ਼ਾਸਲੇ 'ਤੇ।"]],
+      "Napier Grass": [11000, 11000, "plants", ["Root slips at 60 cm x 60 cm spacing.", "60 सेमी x 60 सेमी पर जड़ के टुकड़े (स्लिप)।", "60 ਸੈਮੀ x 60 ਸੈਮੀ 'ਤੇ ਜੜ੍ਹਾਂ ਦੀਆਂ ਕਲਮਾਂ।"]]
+    };
+
+    const UNITS = {
+      sqft: [["Sq ft", "वर्ग फुट", "ਵਰਗ ਫੁੱਟ"], 1],
+      sqm: [["Sq metre", "वर्ग मीटर", "ਵਰਗ ਮੀਟਰ"], 10.7639],
+      marla: [["Marla", "मरला", "ਮਰਲਾ"], 272.25],
+      kanal: [["Kanal", "कनाल", "ਕਨਾਲ"], 5445],
+      acre: [["Killa / Acre", "किल्ला / एकड़", "ਕਿੱਲਾ / ਏਕੜ"], 43560],
+      hectare: [["Hectare", "हेक्टेयर", "ਹੈਕਟੇਅਰ"], 107639.1]
+    };
+
+    const UNIT_WORD = {
+      kg: ["kg", "किलो", "ਕਿਲੋ"],
+      g: ["g", "ग्राम", "ਗ੍ਰਾਮ"],
+      quintal: ["quintal", "क्विंटल", "ਕੁਇੰਟਲ"],
+      plants: ["plants", "पौधे", "ਬੂਟੇ"]
+    };
+
+    const TIPS = [
+      ["🧪", ["Test your soil before sowing", "बुवाई से पहले मिट्टी की जाँच", "ਬਿਜਾਈ ਤੋਂ ਪਹਿਲਾਂ ਮਿੱਟੀ ਦੀ ਜਾਂਚ"], ["A soil test tells you which fertiliser to use and how much. Ask your agriculture department about the Soil Health Card.", "मिट्टी का टेस्ट करवाने से पता चलता है कि कौन सी खाद कितनी देनी है। सॉइल हेल्थ कार्ड के लिए अपने कृषि विभाग से पूछिए।", "ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਕਿਹੜੀ ਖਾਦ ਕਿੰਨੀ ਪਾਉਣੀ ਹੈ। ਸੋਇਲ ਹੈਲਥ ਕਾਰਡ ਲਈ ਖੇਤੀਬਾੜੀ ਵਿਭਾਗ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।"], "Mitti"],
+      ["🐛", ["Rotate your crops", "फसल चक्र अपनाइए", "ਫ਼ਸਲੀ ਚੱਕਰ ਅਪਣਾਓ"], ["Avoid growing the same crop in the same field every year. Growing moong or chickpea after wheat puts nitrogen back in the soil.", "एक ही खेत में हर साल एक ही फसल मत बोइए। गेहूं के बाद मूंग या चना लेने से मिट्टी में नाइट्रोजन वापस बढ़ता है।", "ਇੱਕੋ ਖੇਤ ਵਿੱਚ ਹਰ ਸਾਲ ਇੱਕੋ ਫ਼ਸਲ ਨਾ ਬੀਜੋ। ਕਣਕ ਤੋਂ ਬਾਅਦ ਮੂੰਗੀ ਜਾਂ ਛੋਲੇ ਬੀਜਣ ਨਾਲ ਮਿੱਟੀ ਵਿੱਚ ਨਾਈਟ੍ਰੋਜਨ ਵਧਦੀ ਹੈ।"], "Mitti"],
+      ["🌿", ["Farmyard manure and compost", "गोबर खाद और कम्पोस्ट", "ਰੂੜੀ ਦੀ ਖਾਦ ਅਤੇ ਕੰਪੋਸਟ"], ["Cow dung manure and compost keep the soil soft and fertile, and cut the cost of chemical fertiliser.", "गोबर की खाद और कम्पोस्ट मिट्टी को नरम और उपजाऊ रखते हैं, और रासायनिक खाद का खर्च कम करते हैं।", "ਦੇਸੀ ਰੂੜੀ ਦੀ ਖਾਦ ਅਤੇ ਕੰਪੋਸਟ ਮਿੱਟੀ ਨੂੰ ਨਰਮ ਅਤੇ ਉਪਜਾਊ ਰੱਖਦੇ ਹਨ, ਅਤੇ ਰਸਾਇਣਕ ਖਾਦਾਂ ਦਾ ਖ਼ਰਚਾ ਘਟਾਉਂਦੇ ਹਨ।"], "Mitti"],
+      ["💧", ["Irrigate in the morning or evening", "सुबह या शाम को सिंचाई", "ਸਵੇਰੇ ਜਾਂ ਸ਼ਾਮ ਨੂੰ ਸਿੰਚਾਈ"], ["Water evaporates quickly in the midday sun. Irrigating in the morning or evening saves water.", "दोपहर की धूप में पानी जल्दी उड़ जाता है। सुबह या शाम को सिंचाई करने से पानी की बचत होती है।", "ਦੁਪਹਿਰ ਦੀ ਧੁੱਪ ਵਿੱਚ ਪਾਣੀ ਜਲਦੀ ਉੱਡ ਜਾਂਦਾ ਹੈ। ਸਵੇਰੇ ਜਾਂ ਸ਼ਾਮ ਨੂੰ ਪਾਣੀ ਲਾਉਣ ਨਾਲ ਪਾਣੀ ਦੀ ਬੱਚਤ ਹੁੰਦੀ ਹੈ।"], "Paani"],
+      ["🌤️", ["Mulch in summer", "गर्मी में मल्चिंग", "ਗਰਮੀ ਵਿੱਚ ਮਲਚਿੰਗ"], ["Spreading straw or dry grass around plants keeps the soil moist and holds back weeds.", "पौधों के आसपास भूसा या सूखी घास बिछाने से मिट्टी की नमी बनी रहती है और खरपतवार कम उगते हैं।", "ਬੂਟਿਆਂ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਪਰਾਲੀ ਜਾਂ ਸੁੱਕਾ ਘਾਹ ਵਿਛਾਉਣ ਨਾਲ ਮਿੱਟੀ ਵਿੱਚ ਨਮੀ ਬਣੀ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਨਦੀਨ ਘੱਟ ਉੱਗਦੇ ਹਨ।"], "Paani"],
+      ["🚿", ["Drip and sprinkler irrigation", "ड्रिप और स्प्रिंकलर", "ਤੁਪਕਾ ਅਤੇ ਫੁਹਾਰਾ ਸਿੰਚਾਈ"], ["Drip irrigation in vegetables and fruit uses less water and delivers it straight to the roots.", "सब्ज़ी और फलों में ड्रिप सिंचाई से पानी कम लगता है और पौधों को सीधे जड़ तक मिलता है।", "ਸਬਜ਼ੀਆਂ ਅਤੇ ਫਲਾਂ ਵਿੱਚ ਤੁਪਕਾ ਸਿੰਚਾਈ ਨਾਲ ਪਾਣੀ ਘੱਟ ਲੱਗਦਾ ਹੈ ਅਤੇ ਸਿੱਧਾ ਜੜ੍ਹਾਂ ਤੱਕ ਪਹੁੰਚਦਾ ਹੈ।"], "Paani"],
+      ["🌱", ["Treat your seed", "बीज उपचार करें", "ਬੀਜ ਦੀ ਸੋਧ ਕਰੋ"], ["Treating seed before sowing lowers the risk of disease and pests. Follow the packet or your KVK's advice on the dose.", "बुवाई से पहले बीज को उपचार देने से बीमारी और कीड़ों का खतरा कम होता है। दवा की मात्रा पैकेट या केवीके की सलाह से रखिए।", "ਬਿਜਾਈ ਤੋਂ ਪਹਿਲਾਂ ਬੀਜ ਸੋਧਣ ਨਾਲ ਬਿਮਾਰੀਆਂ ਅਤੇ ਕੀੜਿਆਂ ਦਾ ਖ਼ਤਰਾ ਘਟਦਾ ਹੈ। ਦਵਾਈ ਦੀ ਮਾਤਰਾ KVK ਜਾਂ ਪੈਕੇਟ ਮੁਤਾਬਕ ਰੱਖੋ।"], "Beej"],
+      ["🌾", ["Choose good seed", "अच्छे बीज चुनिए", "ਵਧੀਆ ਬੀਜ ਚੁਣੋ"], ["Buy certified seed recommended for your area. Keep the bill safe.", "अपने इलाके के लिए सिफ़ारिश किए गए, प्रमाणित बीज लीजिए। बिल संभालकर रखिए।", "ਆਪਣੇ ਇਲਾਕੇ ਲਈ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੇ ਪ੍ਰਮਾਣਿਤ ਬੀਜ ਹੀ ਖ਼ਰੀਦੋ ਅਤੇ ਪੱਕਾ ਬਿੱਲ ਸੰਭਾਲ ਕੇ ਰੱਖੋ।"], "Beej"],
+      ["🟡", ["Yellow sticky traps", "पीला चिपचिपा जाल", "ਪੀਲੇ ਚਿਪਚਿਪੇ ਟਰੈਪ"], ["Small flying insects stick to yellow traps. They also tell you early whether pests have arrived.", "पीले स्टिकी ट्रैप में छोटे उड़ने वाले कीड़े चिपक जाते हैं। इससे पता भी चल जाता है कि कीट आए या नहीं।", "ਪੀਲੇ ਸਟਿੱਕੀ ਟਰੈਪ ਨਾਲ ਛੋਟੇ ਉੱਡਣ ਵਾਲੇ ਕੀੜੇ ਚਿਪਕ ਜਾਂਦੇ ਹਨ। ਇਸ ਨਾਲ ਕੀੜਿਆਂ ਦੇ ਹਮਲੇ ਦਾ ਸਮੇਂ ਸਿਰ ਪਤਾ ਲੱਗ ਜਾਂਦਾ ਹੈ।"], "Keet"],
+      ["🌳", ["Neem oil", "नीम का तेल", "ਨਿੰਮ ਦਾ ਤੇਲ"], ["A neem oil spray can work on early pest attacks. Use chemical pesticides only as per the label or KVK advice.", "शुरुआती कीट पर नीम के तेल का छिड़काव काम कर सकता है। रासायनिक दवा सिर्फ़ लेबल या केवीके की सलाह के हिसाब से छिड़किए।", "ਸ਼ੁਰੂਆਤੀ ਕੀੜਿਆਂ 'ਤੇ ਨਿੰਮ ਦੇ ਤੇਲ ਦਾ ਛਿੜਕਾਅ ਕਾਰਗਰ ਹੋ ਸਕਦਾ ਹੈ। ਰਸਾਇਣਕ ਦਵਾਈ ਸਿਰਫ਼ ਮਾਹਿਰਾਂ ਦੀ ਸਲਾਹ ਨਾਲ ਵਰਤੋ।"], "Keet"],
+      ["🌦️", ["Check the weather first", "मौसम देखकर काम", "ਮੌਸਮ ਵੇਖ ਕੇ ਕੰਮ ਕਰੋ"], ["Look at the weather forecast before sowing, irrigating or spraying. Do not spray just before heavy rain.", "बुवाई, सिंचाई और छिड़काव से पहले मौसम का पूर्वानुमान देख लीजिए। तेज़ बारिश से पहले छिड़काव न करें।", "ਬਿਜਾਈ, ਸਿੰਚਾਈ ਅਤੇ ਸਪਰੇਅ ਤੋਂ ਪਹਿਲਾਂ ਮੌਸਮ ਦੀ ਭਵਿੱਖਬਾਣੀ ਜ਼ਰੂਰ ਵੇਖੋ। ਤੇਜ਼ ਮੀਂਹ ਤੋਂ ਪਹਿਲਾਂ ਸਪਰੇਅ ਨਾ ਕਰੋ।"], "Kheti"],
+      ["🏚️", ["Store grain dry", "फसल को सुखाकर रखिए", "ਅਨਾਜ ਸੁਕਾ ਕੇ ਸਟੋਰ ਕਰੋ"], ["After harvest, dry the grain well before storing it, so that mould and insects do not set in.", "कटाई के बाद अनाज को अच्छी तरह सुखाकर ही भंडार में रखिए, ताकि फफूंद और कीड़े न लगें।", "ਵਾਢੀ ਤੋਂ ਬਾਅਦ ਅਨਾਜ ਨੂੰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸੁਕਾ ਕੇ ਹੀ ਸਟੋਰ ਕਰੋ, ਤਾਂ ਜੋ ਉੱਲੀ ਜਾਂ ਸੁਸਰੀ ਨਾ ਲੱਗੇ।"], "Kheti"],
+      ["📈", ["Check mandi prices", "मंडी भाव जाँच लीजिए", "ਮੰਡੀ ਦੇ ਭਾਅ ਜ਼ਰੂਰ ਵੇਖੋ"], ["Look at the mandi price before you sell. Comparing more than one mandi can get you a better price.", "बेचने से पहले मंडी का भाव देखिए। एक से ज़्यादा मंडी का भाव मिलाने से बेहतर दाम मिल सकता है।", "ਫ਼ਸਲ ਵੇਚਣ ਤੋਂ ਪਹਿਲਾਂ ਮੰਡੀ ਦਾ ਭਾਅ ਪਤਾ ਕਰੋ। ਇੱਕ ਤੋਂ ਵੱਧ ਮੰਡੀਆਂ ਦੇ ਭਾਅ ਮਿਲਾਉਣ ਨਾਲ ਵਧੀਆ ਮੁੱਲ ਮਿਲ ਸਕਦਾ ਹੈ।"], "Bazaar"],
+      ["🛡️", ["Government schemes", "सरकारी योजनाएँ", "ਸਰਕਾਰੀ ਸਕੀਮਾਂ"], ["Ask your village agriculture office about schemes such as crop insurance and PM-Kisan.", "फसल बीमा और पीएम-किसान जैसी योजनाओं के लिए अपने गाँव के कृषि कार्यालय से जानकारी लीजिए।", "ਫ਼ਸਲ ਬੀਮਾ ਅਤੇ ਪੀਐਮ-ਕਿਸਾਨ ਵਰਗੀਆਂ ਸਕੀਮਾਂ ਦੀ ਜਾਣਕਾਰੀ ਲਈ ਆਪਣੇ ਨੇੜਲੇ ਖੇਤੀਬਾੜੀ ਦਫ਼ਤਰ ਵਿੱਚ ਪੁੱਛੋ।"], "Bazaar"]
+    ];
+
+    const CATS = {
+      Sab: ["All", "सब", "ਸਭ"],
+      Mitti: ["Soil", "मिट्टी", "ਮਿੱਟੀ"],
+      Paani: ["Water", "पानी", "ਪਾਣੀ"],
+      Beej: ["Seed", "बीज", "ਬੀਜ"],
+      Keet: ["Pests", "कीट", "ਕੀੜੇ"],
+      Kheti: ["Farming", "खेती", "ਖੇਤੀ"],
+      Bazaar: ["Market", "बाज़ार", "ਮੰਡੀ"]
+    };
+
+    const $ = id => document.getElementById(id);
+    const seasonsEl = $("seasons"), panel = $("panel"), qEl = $("q");
+    const cropSel = $("cropSel"), unitSel = $("unitSel"), areaIn = $("areaIn"), resultEl = $("result");
+    const chipsEl = $("chips"), tipGrid = $("tipGrid");
+    let current = "summer", tipCat = "Sab";
+
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    const CROP_MAP = {};
+    Object.values(data).forEach(s => s.crops.forEach(c => { CROP_MAP[c[1]] = [c[1], c[2], c[3]]; }));
+    const cropName = en => (CROP_MAP[en] ? CROP_MAP[en][L] : en);
+
+    /* ==========================================================================
+       Full-Screen Interactive Storybook Cartoon Farm Background (60fps Canvas)
+       ========================================================================== */
+    const FarmAnim = (() => {
+      const canvas = $("farmCanvas");
+      const ctx = canvas.getContext("2d");
+      const btnPeek = $("btnPeek");
+      const btnRain = $("btnRain");
+      const btnPlay = $("btnPlay");
+
+      let W = 1280, H = 720, dpr = 1;
+      let season = "summer";
+      let paused = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let peeking = false;
+      let t = 0;
+      let rainBoost = 0;
+      let boostTimer = 0;
+      let dogJump = 0;
+
+      // Ploughing team x-position (normalized 0..1 across screen width + margins)
+      let teamNorm = 0.25;
+
+      // Clouds, birds, raindrops, dust puffs, sparkles, speech bubbles, smoke puffs
+      const clouds = Array.from({ length: 6 }, (_, i) => ({
+        x: (i / 6) * 1.2 - 0.1,
+        y: 0.09 + (i % 3) * 0.065,
+        s: 0.72 + (i % 3) * 0.28,
+        v: 0.008 + (i % 4) * 0.003
+      }));
+      const birds = Array.from({ length: 5 }, (_, i) => ({
+        x: 0.1 + i * 0.19,
+        y: 0.12 + (i % 3) * 0.05,
+        v: 0.018 + (i % 3) * 0.005,
+        ph: i * 1.4
+      }));
+      const crops = Array.from({ length: 28 }, (_, i) => ({
+        nx: 0.02 + (i / 27) * 0.96,
+        g: Math.min(1, 0.25 + (i % 5) * 0.18),
+        ph: i * 0.65,
+        scale: 0.88 + (i % 4) * 0.09
+      }));
+      const raindrops = Array.from({ length: 85 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        l: 12 + Math.random() * 14,
+        v: 0.55 + Math.random() * 0.35
+      }));
+      const butterflies = Array.from({ length: 4 }, (_, i) => ({
+        x: 0.15 + i * 0.23,
+        y: 0.72 + (i % 2) * 0.07,
+        ph: i * 1.9,
+        col: ["#ff6f91", "#ffd166", "#56cfe1", "#ff9f1c"][i]
+      }));
+      const dust = [];
+      const sparkles = [];
+      const smokes = [];
+      const bubbles = [];
+
+      function isDark() {
+        const dt = document.documentElement.getAttribute("data-theme");
+        if (dt === "dark") return true;
+        if (dt === "light") return false;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function addBubble(x, y, text) {
+        bubbles.push({ x, y, text, life: 2.2, max: 2.2 });
+      }
+
+      function spawnSparkles(x, y, n) {
+        for (let i = 0; i < n; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 30 + Math.random() * 65;
+          sparkles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 35,
+            r: 2.5 + Math.random() * 3.5,
+            col: ["#ffe066", "#80ed99", "#ffffff", "#ffb703"][i % 4],
+            life: 0.9 + Math.random() * 0.5,
+            max: 1.4
+          });
+        }
+      }
+
+      function updateButtons() {
+        btnPeek.textContent = peeking ? FARM_TXT.peekOff[L] : FARM_TXT.peekOn[L];
+        btnPeek.classList.toggle("active", peeking);
+        btnPeek.setAttribute("aria-pressed", String(peeking));
+        btnRain.textContent = FARM_TXT.rain[L];
+        btnPlay.textContent = paused ? FARM_TXT.play[L] : FARM_TXT.pause[L];
+        btnPlay.setAttribute("aria-pressed", String(paused));
+      }
+
+      function skyColors(dark) {
+        if (dark) {
+          if (season === "rainy") return ["#0b1720", "#132a36", "#1d3a3a"];
+          if (season === "winter") return ["#0b1426", "#142747", "#1e3a5f"];
+          return ["#10182b", "#1d2c48", "#2d3b52"];
+        }
+        if (season === "rainy") return ["#78a6be", "#a5cbd9", "#d6ece8"];
+        if (season === "winter") return ["#76b2ea", "#b8daf8", "#eef7ff"];
+        if (season === "year") return ["#64b5f6", "#a8e0f5", "#e7f7d8"];
+        return ["#5bb2f2", "#a9dcff", "#fff3cc"];
+      }
+
+      function drawSky(dark) {
+        const [c0, c1, c2] = skyColors(dark);
+        const g = ctx.createLinearGradient(0, 0, 0, H * 0.68);
+        g.addColorStop(0, c0);
+        g.addColorStop(0.58, c1);
+        g.addColorStop(1, c2);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        const sx = W * 0.82, sy = H * 0.16;
+        if (dark) {
+          // Twinkling stars & crescent moon
+          for (let i = 0; i < 34; i++) {
+            const px = ((i * 197) % 1000) / 1000 * W;
+            const py = ((i * 313) % 1000) / 1000 * H * 0.42;
+            const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.4 + i));
+            ctx.fillStyle = `rgba(255,250,220,${tw.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, (i % 3 === 0 ? 2 : 1.2), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.save();
+          ctx.fillStyle = "#fff6cc";
+          ctx.beginPath();
+          ctx.arc(sx, sy, 26, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = c0;
+          ctx.beginPath();
+          ctx.arc(sx + 9, sy - 6, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          // Glowing sun + gentle rotating sunbeams
+          const glow = ctx.createRadialGradient(sx, sy, 10, sx, sy, 110);
+          glow.addColorStop(0, season === "rainy" ? "rgba(255,245,205,.55)" : "rgba(255,232,125,.95)");
+          glow.addColorStop(0.45, "rgba(255,220,105,.25)");
+          glow.addColorStop(1, "rgba(255,220,105,0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 110, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(t * 0.08);
+          ctx.strokeStyle = season === "rainy" ? "rgba(255,245,200,.22)" : "rgba(255,222,102,.42)";
+          ctx.lineWidth = 3;
+          for (let i = 0; i < 12; i++) {
+            ctx.rotate(Math.PI / 6);
+            ctx.beginPath();
+            ctx.moveTo(36, 0);
+            ctx.lineTo(54 + (i % 2) * 8, 0);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          ctx.fillStyle = season === "rainy" ? "#fff2c6" : "#ffd23f";
+          ctx.beginPath();
+          ctx.arc(sx, sy, 28, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawClouds(dark) {
+        const rainy = season === "rainy" || rainBoost > 0;
+        clouds.forEach(c => {
+          const cx = c.x * W;
+          const cy = c.y * H;
+          const r = 24 * c.s;
+          ctx.save();
+          ctx.fillStyle = dark
+            ? (rainy ? "rgba(62,82,98,.75)" : "rgba(110,132,160,.36)")
+            : (rainy ? "rgba(145,168,184,.88)" : "rgba(255,255,255,.88)");
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.arc(cx + r * 0.9, cy - r * 0.25, r * 1.12, 0, Math.PI * 2);
+          ctx.arc(cx + r * 1.9, cy + r * 0.05, r * 0.85, 0, Math.PI * 2);
+          ctx.arc(cx - r * 0.8, cy + r * 0.14, r * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      function drawBirds(dark) {
+        ctx.strokeStyle = dark ? "rgba(220,235,250,.55)" : "rgba(42,64,54,.68)";
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        birds.forEach(b => {
+          const bx = b.x * W, by = b.y * H + Math.sin(t * 2.4 + b.ph) * 6;
+          const flap = Math.sin(t * 7 + b.ph) * 5;
+          ctx.beginPath();
+          ctx.moveTo(bx - 9, by + flap);
+          ctx.quadraticCurveTo(bx - 4, by - 5, bx, by);
+          ctx.quadraticCurveTo(bx + 4, by - 5, bx + 9, by + flap);
+          ctx.stroke();
+        });
+      }
+
+      function drawHillsAndVillage(dark, horizon) {
+        // Distant hills
+        ctx.fillStyle = dark ? "#183024" : (season === "summer" ? "#91be77" : "#7ec074");
+        ctx.beginPath();
+        ctx.moveTo(0, horizon);
+        ctx.quadraticCurveTo(W * 0.22, horizon - 78, W * 0.48, horizon - 26);
+        ctx.quadraticCurveTo(W * 0.76, horizon - 92, W, horizon - 18);
+        ctx.lineTo(W, horizon + 40);
+        ctx.lineTo(0, horizon + 40);
+        ctx.closePath();
+        ctx.fill();
+
+        // Tiny distant red tractor chugging along ridge
+        const tx = ((t * 16) % (W + 120)) - 60;
+        const ty = horizon - 32 - Math.sin((tx / W) * Math.PI) * 18;
+        ctx.save();
+        ctx.translate(tx, ty);
+        ctx.fillStyle = dark ? "#b84438" : "#d94336";
+        ctx.fillRect(-12, -10, 20, 9);
+        ctx.fillRect(-10, -16, 10, 7);
+        ctx.fillStyle = "#2b2b2b";
+        ctx.beginPath(); ctx.arc(-7, 0, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(6, 1, 3.3, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // Closer meadow hill
+        ctx.fillStyle = dark ? "#1f3e2b" : (season === "summer" ? "#77b55a" : "#64b054");
+        ctx.beginPath();
+        ctx.moveTo(0, horizon + 12);
+        ctx.quadraticCurveTo(W * 0.3, horizon - 24, W * 0.62, horizon + 6);
+        ctx.quadraticCurveTo(W * 0.85, horizon - 22, W, horizon + 8);
+        ctx.lineTo(W, horizon + 70);
+        ctx.lineTo(0, horizon + 70);
+        ctx.closePath();
+        ctx.fill();
+
+        // Shimmering irrigation canal strip
+        const canalY = horizon + 20;
+        const cg = ctx.createLinearGradient(0, canalY, 0, canalY + 14);
+        cg.addColorStop(0, dark ? "#1c4b6e" : "#4db6e5");
+        cg.addColorStop(1, dark ? "#143752" : "#7ad2f6");
+        ctx.fillStyle = cg;
+        ctx.fillRect(0, canalY, W, 13);
+        ctx.strokeStyle = "rgba(255,255,255,.35)";
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < 8; i++) {
+          const rx = ((i * 170 + t * 38) % (W + 80)) - 40;
+          ctx.beginPath();
+          ctx.moveTo(rx, canalY + 5 + (i % 2) * 3);
+          ctx.lineTo(rx + 28, canalY + 5 + (i % 2) * 3);
+          ctx.stroke();
+        }
+
+        // Traditional Village Hut (left side)
+        const hx = Math.max(76, W * 0.14);
+        const hy = horizon + 8;
+        // Chimney smoke puffs
+        smokes.forEach(s => {
+          ctx.fillStyle = `rgba(240,245,248,${(s.life / s.max) * 0.42})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.save();
+        ctx.translate(hx, hy);
+        // Mud wall
+        ctx.fillStyle = dark ? "#7a6349" : "#e6c79c";
+        ctx.fillRect(-38, -36, 76, 38);
+        // Door
+        ctx.fillStyle = dark ? "#4a3320" : "#80522b";
+        ctx.beginPath();
+        ctx.roundRect(-10, -24, 20, 26, [8, 8, 0, 0]);
+        ctx.fill();
+        // Glowing window
+        ctx.fillStyle = dark ? "#ffcf56" : "#fff4c2";
+        ctx.fillRect(15, -24, 14, 12);
+        // Thatched roof
+        ctx.fillStyle = dark ? "#6e4e28" : "#c68b38";
+        ctx.beginPath();
+        ctx.moveTo(-48, -34);
+        ctx.lineTo(0, -68);
+        ctx.lineTo(48, -34);
+        ctx.closePath();
+        ctx.fill();
+        // Marigold toran garland along eaves
+        for (let i = -34; i <= 34; i += 10) {
+          ctx.fillStyle = (i % 20 === 0) ? "#ff9f1c" : "#ffd166";
+          ctx.beginPath();
+          ctx.arc(i, -32 + Math.abs(Math.sin(i)) * 2, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Swaying Mango Tree beside hut
+        const tx2 = hx + 76;
+        const sway = Math.sin(t * 1.6) * 3;
+        ctx.save();
+        ctx.translate(tx2, hy + 2);
+        ctx.fillStyle = dark ? "#4e3422" : "#784b2a";
+        ctx.fillRect(-6, -42, 12, 44);
+        ctx.fillStyle = dark ? "#1f5a2c" : "#3a8f40";
+        ctx.beginPath();
+        ctx.arc(sway, -54, 26, 0, Math.PI * 2);
+        ctx.arc(-18 + sway, -44, 19, 0, Math.PI * 2);
+        ctx.arc(19 + sway, -44, 19, 0, Math.PI * 2);
+        ctx.fill();
+        // Golden mangoes
+        ctx.fillStyle = "#ffb703";
+        [[-10, -48], [10, -52], [2, -38]].forEach(([mx, my]) => {
+          ctx.beginPath();
+          ctx.arc(mx + sway, my, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+
+        // Spinning Farm Windmill (right side)
+        const wx = Math.min(W - 65, W * 0.87);
+        const wy = horizon + 10;
+        ctx.save();
+        ctx.translate(wx, wy);
+        ctx.strokeStyle = dark ? "#6e7f76" : "#5d6f66";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-12, 0); ctx.lineTo(-4, -62);
+        ctx.moveTo(12, 0); ctx.lineTo(4, -62);
+        ctx.moveTo(-9, -20); ctx.lineTo(9, -20);
+        ctx.moveTo(-6, -42); ctx.lineTo(6, -42);
+        ctx.stroke();
+        ctx.translate(0, -64);
+        ctx.rotate(t * 1.4);
+        ctx.fillStyle = dark ? "#cbd8d0" : "#f4f7f5";
+        for (let i = 0; i < 4; i++) {
+          ctx.rotate(Math.PI / 2);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(4, -24);
+          ctx.lineTo(-4, -24);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.fillStyle = "#d94336";
+        ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSoil(dark, fieldTop) {
+        const sg = ctx.createLinearGradient(0, fieldTop, 0, H);
+        if (dark) {
+          sg.addColorStop(0, "#3b2c1d");
+          sg.addColorStop(0.5, "#2e2115");
+          sg.addColorStop(1, "#21170e");
+        } else {
+          sg.addColorStop(0, "#9c6b3d");
+          sg.addColorStop(0.45, "#81552e");
+          sg.addColorStop(1, "#623e20");
+        }
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, fieldTop, W, H - fieldTop);
+
+        // Grassy field border
+        ctx.fillStyle = dark ? "#2a5732" : "#5ca647";
+        ctx.fillRect(0, fieldTop - 6, W, 10);
+
+        // Horizontal ploughed furrow stripes
+        ctx.strokeStyle = dark ? "rgba(0,0,0,.28)" : "rgba(58,32,12,.22)";
+        ctx.lineWidth = 3;
+        for (let y = fieldTop + 26; y < H; y += 26) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          for (let x = 0; x <= W; x += 40) {
+            ctx.lineTo(x, y + Math.sin(x * 0.04) * 2.5);
+          }
+          ctx.stroke();
+        }
+      }
+
+      function drawPlant(x, y, g, ph, sc, dark) {
+        if (g <= 0.05) return;
+        const sway = Math.sin(t * 2.4 + ph) * 5 * g;
+        const h = 44 * g * sc;
+        ctx.save();
+        ctx.translate(x, y);
+
+        if (season === "summer") {
+          ctx.strokeStyle = dark ? "#3f8c43" : "#449e48";
+          ctx.lineWidth = 3 * sc;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(sway * 0.5, -h * 0.5, sway, -h);
+          ctx.stroke();
+
+          if (g > 0.35) {
+            ctx.fillStyle = dark ? "#4aa34e" : "#56b85a";
+            ctx.beginPath(); ctx.ellipse(-7, -h * 0.45, 7 * g, 3.5 * g, -0.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(7, -h * 0.55, 7 * g, 3.5 * g, 0.5, 0, Math.PI * 2); ctx.fill();
+          }
+          if (g > 0.65) {
+            const r = 9 * g * sc;
+            ctx.fillStyle = "#ffbe0b";
+            for (let i = 0; i < 8; i++) {
+              const a = (i / 8) * Math.PI * 2;
+              ctx.beginPath();
+              ctx.arc(sway + Math.cos(a) * r, -h + Math.sin(a) * r, r * 0.48, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.fillStyle = "#5c3317";
+            ctx.beginPath(); ctx.arc(sway, -h, r * 0.58, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (season === "winter") {
+          for (let k = -1; k <= 1; k++) {
+            const kx = k * 5 * sc;
+            ctx.strokeStyle = g > 0.65 ? "#e0a938" : "#6db34f";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(kx, 0);
+            ctx.quadraticCurveTo(kx + sway * 0.5, -h * 0.5, kx + sway + k * 2, -h);
+            ctx.stroke();
+            if (g > 0.55) {
+              ctx.fillStyle = "#f2c14e";
+              ctx.beginPath();
+              ctx.ellipse(kx + sway + k * 2, -h - 4, 3.2, 8 * g, 0.15 * k, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        } else if (season === "rainy") {
+          ctx.strokeStyle = dark ? "#47a85c" : "#3db85b";
+          ctx.lineWidth = 2.5;
+          for (let k = -2; k <= 2; k++) {
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(k * 4 + sway * 0.4, -h * 0.55, k * 8 + sway, -h * (0.85 + (Math.abs(k) % 2) * 0.15));
+            ctx.stroke();
+          }
+        } else {
+          const sh = h * 1.35;
+          ctx.strokeStyle = dark ? "#5ca84f" : "#6cc25b";
+          ctx.lineWidth = 5 * sc;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(sway * 0.7, -sh);
+          ctx.stroke();
+          ctx.strokeStyle = "#d9e8a8";
+          ctx.lineWidth = 1.5;
+          for (let j = 1; j <= 3; j++) {
+            ctx.beginPath();
+            ctx.moveTo(sway * 0.2 * j - 3, -sh * 0.28 * j);
+            ctx.lineTo(sway * 0.2 * j + 3, -sh * 0.28 * j);
+            ctx.stroke();
+          }
+          if (g > 0.45) {
+            ctx.strokeStyle = "#3f9c46";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(sway * 0.7, -sh);
+            ctx.quadraticCurveTo(sway - 12, -sh - 10, sway - 18, -sh + 4);
+            ctx.moveTo(sway * 0.7, -sh);
+            ctx.quadraticCurveTo(sway + 12, -sh - 10, sway + 18, -sh + 4);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawBullock(x, y, s, walkPhase, bodyCol, clothCol, isBack) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+
+        ctx.fillStyle = "rgba(0,0,0,.18)";
+        ctx.beginPath();
+        ctx.ellipse(0, 32, 36, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const leg = (ox, ph, shade) => {
+          const a1 = Math.sin(ph) * 0.35;
+          const a2 = Math.max(0, Math.cos(ph)) * 0.32;
+          ctx.save();
+          ctx.translate(ox, 8);
+          ctx.rotate(a1);
+          ctx.strokeStyle = shade;
+          ctx.lineWidth = 7;
+          ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 12); ctx.stroke();
+          ctx.translate(0, 12);
+          ctx.rotate(a2);
+          ctx.lineWidth = 5.5;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 12); ctx.stroke();
+          ctx.fillStyle = "#2b211a";
+          ctx.fillRect(-3.5, 10, 7, 4);
+          ctx.restore();
+        };
+
+        const darker = isBack ? "#d6cfc4" : "#e3ddd2";
+        leg(-18, walkPhase + Math.PI, darker);
+        leg(16, walkPhase, darker);
+
+        const tailWag = Math.sin(t * 5 + (isBack ? 1 : 0)) * 6;
+        ctx.strokeStyle = bodyCol;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-28, -4);
+        ctx.quadraticCurveTo(-38, 4 + tailWag * 0.3, -35 + tailWag, 16);
+        ctx.stroke();
+        ctx.fillStyle = "#3a2e25";
+        ctx.beginPath(); ctx.arc(-35 + tailWag, 17, 3.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = bodyCol;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 30, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(14, -12, 10, 8, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = clothCol;
+        ctx.beginPath();
+        ctx.roundRect(-16, -13, 28, 17, 5);
+        ctx.fill();
+        ctx.strokeStyle = "#ffd166";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-13, -10, 22, 11);
+
+        leg(-13, walkPhase, bodyCol);
+        leg(20, walkPhase + Math.PI, bodyCol);
+
+        const bob = Math.sin(walkPhase * 2) * 1.8;
+        ctx.save();
+        ctx.translate(28, -9 + bob);
+        ctx.fillStyle = bodyCol;
+        ctx.beginPath();
+        ctx.ellipse(8, 2, 13, 10, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#5c4a3e";
+        ctx.beginPath();
+        ctx.ellipse(18, 5, 5, 4.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#6c584c";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(4, -5); ctx.quadraticCurveTo(2, -19, 10, -21);
+        ctx.moveTo(9, -6); ctx.quadraticCurveTo(11, -18, 18, -19);
+        ctx.stroke();
+        ctx.fillStyle = darker;
+        ctx.beginPath(); ctx.ellipse(-1, -1, 5, 3, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#1a1a1a";
+        ctx.beginPath(); ctx.arc(10, -1, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(10.7, -1.7, 0.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffb703";
+        ctx.beginPath(); ctx.arc(-2, 11, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawFarmerAndPlough(x, y, s, walkPhase) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+
+        ctx.strokeStyle = "#6b4226";
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(74, -14);
+        ctx.lineTo(-10, 22);
+        ctx.stroke();
+
+        ctx.fillStyle = "#4f5d66";
+        ctx.beginPath();
+        ctx.moveTo(-10, 22);
+        ctx.lineTo(-22, 32);
+        ctx.lineTo(-2, 30);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#7f4f24";
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(-10, 22);
+        ctx.lineTo(-24, -4);
+        ctx.stroke();
+
+        const fx = -38;
+        const bob = Math.abs(Math.sin(walkPhase)) * 2.5;
+        ctx.save();
+        ctx.translate(fx, -bob);
+
+        ctx.fillStyle = "rgba(0,0,0,.18)";
+        ctx.beginPath(); ctx.ellipse(0, 33 + bob, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+        const fLeg = (ph, col) => {
+          const a = Math.sin(ph) * 0.36;
+          ctx.save();
+          ctx.translate(0, 8);
+          ctx.rotate(a);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 7.5;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 15); ctx.stroke();
+          ctx.strokeStyle = "#8d5524";
+          ctx.lineWidth = 5.5;
+          ctx.beginPath(); ctx.moveTo(0, 14); ctx.lineTo(0, 22); ctx.stroke();
+          ctx.restore();
+        };
+        fLeg(walkPhase + Math.PI, "#ece6dc");
+        fLeg(walkPhase, "#ffffff");
+
+        ctx.fillStyle = "#f4f1de";
+        ctx.beginPath();
+        ctx.roundRect(-11, -18, 22, 28, 7);
+        ctx.fill();
+        ctx.fillStyle = "#e76f51";
+        ctx.fillRect(-10, -17, 7, 22);
+
+        ctx.strokeStyle = "#c68642";
+        ctx.lineWidth = 5.5;
+        ctx.beginPath();
+        ctx.moveTo(6, -12);
+        ctx.lineTo(15, -4);
+        ctx.stroke();
+
+        ctx.fillStyle = "#c68642";
+        ctx.beginPath(); ctx.arc(1, -28, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#1b1b1b";
+        ctx.beginPath(); ctx.arc(5, -29, 1.6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#2b1d12";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(3, -24); ctx.quadraticCurveTo(6, -26, 9, -24);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f4a261";
+        ctx.beginPath(); ctx.ellipse(0, -35, 13, 7, -0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#e76f51";
+        ctx.beginPath(); ctx.ellipse(2, -37, 10, 5, 0.15, 0, Math.PI * 2); ctx.fill();
+        const flutter = Math.sin(t * 6) * 4;
+        ctx.strokeStyle = "#e76f51";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-10, -34);
+        ctx.quadraticCurveTo(-18, -32 + flutter * 0.4, -22, -25 + flutter);
+        ctx.stroke();
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      function drawDog(x, y, s, walkPhase) {
+        const hop = dogJump > 0 ? Math.sin((1 - dogJump) * Math.PI) * 24 : Math.abs(Math.sin(walkPhase * 1.4)) * 3;
+        ctx.save();
+        ctx.translate(x, y - hop);
+        ctx.scale(s, s);
+
+        ctx.fillStyle = "rgba(0,0,0,.16)";
+        ctx.beginPath(); ctx.ellipse(0, 14 + hop, 14, 4, 0, 0, Math.PI * 2); ctx.fill();
+
+        const tw = Math.sin(t * 14) * 5;
+        ctx.strokeStyle = "#c97a36";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.moveTo(-12, -2); ctx.lineTo(-19, -10 + tw * 0.4); ctx.stroke();
+
+        ctx.strokeStyle = "#a65e22";
+        ctx.lineWidth = 3.5;
+        const sw = Math.sin(walkPhase * 1.5) * 5;
+        ctx.beginPath();
+        ctx.moveTo(-8, 4); ctx.lineTo(-8 + sw, 13);
+        ctx.moveTo(8, 4); ctx.lineTo(8 - sw, 13);
+        ctx.stroke();
+
+        ctx.fillStyle = "#d9893d";
+        ctx.beginPath(); ctx.ellipse(0, 1, 13, 7, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(13, -5, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#e63946";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(8, -2); ctx.lineTo(11, 4); ctx.stroke();
+        ctx.fillStyle = "#8c4a14";
+        ctx.beginPath(); ctx.ellipse(10, -5, 3, 5, 0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#1a1a1a";
+        ctx.beginPath(); ctx.arc(16, -6, 1.4, 0, Math.PI * 2); ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawRainAndButterflies(dark) {
+        const isRaining = season === "rainy" || rainBoost > 0;
+        if (isRaining) {
+          ctx.strokeStyle = dark ? "rgba(155,215,245,.45)" : "rgba(215,242,255,.68)";
+          ctx.lineWidth = 1.6;
+          raindrops.forEach(r => {
+            const rx = r.x * W, ry = r.y * H;
+            ctx.beginPath();
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - 4, ry + r.l);
+            ctx.stroke();
+          });
+        } else {
+          butterflies.forEach(b => {
+            const bx = b.x * W, by = b.y * H + Math.sin(t * 3 + b.ph) * 14;
+            if (dark) {
+              const glow = 0.4 + 0.6 * Math.abs(Math.sin(t * 3 + b.ph));
+              ctx.fillStyle = `rgba(210,255,110,${glow.toFixed(2)})`;
+              ctx.beginPath(); ctx.arc(bx, by, 3, 0, Math.PI * 2); ctx.fill();
+            } else {
+              const wing = Math.abs(Math.sin(t * 14 + b.ph)) * 6 + 2;
+              ctx.fillStyle = b.col;
+              ctx.beginPath();
+              ctx.ellipse(bx - 3, by, wing, 4, -0.3, 0, Math.PI * 2);
+              ctx.ellipse(bx + 3, by, wing, 4, 0.3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+        }
+      }
+
+      function drawParticlesAndBubbles() {
+        dust.forEach(d => {
+          ctx.fillStyle = `rgba(180,140,95,${(d.life / d.max) * 0.45})`;
+          ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+        });
+        sparkles.forEach(s => {
+          ctx.globalAlpha = Math.max(0, s.life / s.max);
+          ctx.fillStyle = s.col;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+        });
+        bubbles.forEach(b => {
+          const alpha = Math.min(1, b.life / 0.4);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.font = '600 14px "Inter","Noto Sans Devanagari","Noto Sans Gurmukhi",sans-serif';
+          const tw = ctx.measureText(b.text).width;
+          const bw = tw + 22, bh = 30;
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#247329";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(b.x - bw / 2, b.y - bh, bw, bh, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#18261c";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(b.text, b.x, b.y - bh / 2);
+          ctx.restore();
+        });
+      }
+
+      function step(dt) {
+        t += dt;
+        if (rainBoost > 0) rainBoost = Math.max(0, rainBoost - dt);
+        if (boostTimer > 0) boostTimer = Math.max(0, boostTimer - dt);
+        if (dogJump > 0) dogJump = Math.max(0, dogJump - dt * 1.8);
+
+        const speed = boostTimer > 0 ? 0.088 : 0.044;
+        teamNorm += speed * dt;
+        if (teamNorm > 1.18) teamNorm = -0.18;
+
+        clouds.forEach(c => { c.x += c.v * dt; if (c.x > 1.18) c.x = -0.18; });
+        birds.forEach(b => { b.x += b.v * dt; if (b.x > 1.1) b.x = -0.1; });
+        butterflies.forEach(b => { b.x += 0.014 * dt; if (b.x > 1.08) b.x = -0.08; });
+        if (season === "rainy" || rainBoost > 0) {
+          raindrops.forEach(r => {
+            r.y += r.v * dt;
+            r.x -= 0.08 * dt;
+            if (r.y > 1) { r.y = -0.05; r.x = Math.random() * 1.1; }
+          });
+        }
+
+        const growRate = (season === "rainy" || rainBoost > 0) ? 0.14 : 0.075;
+        crops.forEach(c => {
+          const dist = c.nx - teamNorm;
+          if (Math.abs(dist) < 0.03) {
+            c.g = Math.min(c.g, 0.15);
+          } else {
+            c.g = Math.min(1, c.g + growRate * dt);
+          }
+        });
+
+        const horizon = H * 0.56;
+        if (Math.random() < dt * 2.2) {
+          smokes.push({
+            x: Math.max(76, W * 0.14) + 18,
+            y: horizon - 46,
+            r: 4 + Math.random() * 3,
+            life: 2.8,
+            max: 2.8
+          });
+        }
+        for (let i = smokes.length - 1; i >= 0; i--) {
+          const s = smokes[i];
+          s.y -= 16 * dt;
+          s.x += 8 * dt;
+          s.r += 4.5 * dt;
+          s.life -= dt;
+          if (s.life <= 0) smokes.splice(i, 1);
+        }
+
+        const teamX = teamNorm * W;
+        const fieldTop = H * 0.62;
+        const teamY = fieldTop + Math.min(95, (H - fieldTop) * 0.34);
+        if (Math.random() < dt * 10) {
+          dust.push({
+            x: teamX - 20 + Math.random() * 60,
+            y: teamY + 26 + Math.random() * 6,
+            r: 3 + Math.random() * 4,
+            life: 0.7,
+            max: 0.7
+          });
+        }
+        for (let i = dust.length - 1; i >= 0; i--) {
+          const d = dust[i];
+          d.x -= 22 * dt;
+          d.y -= 10 * dt;
+          d.r += 5 * dt;
+          d.life -= dt;
+          if (d.life <= 0) dust.splice(i, 1);
+        }
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vy += 90 * dt;
+          s.life -= dt;
+          if (s.life <= 0) sparkles.splice(i, 1);
+        }
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+          const b = bubbles[i];
+          b.y -= 14 * dt;
+          b.life -= dt;
+          if (b.life <= 0) bubbles.splice(i, 1);
+        }
+      }
+
+      function render() {
+        const dark = isDark();
+        const horizon = H * 0.56;
+        const fieldTop = H * 0.62;
+        const sc = Math.max(0.72, Math.min(1.18, Math.min(W / 1050, H / 640)));
+        const teamX = teamNorm * W;
+        const teamY = fieldTop + Math.min(95, (H - fieldTop) * 0.34);
+        const walkPhase = t * (boostTimer > 0 ? 11 : 6.2);
+
+        drawSky(dark);
+        drawClouds(dark);
+        drawBirds(dark);
+        drawHillsAndVillage(dark, horizon);
+        drawSoil(dark, fieldTop);
+
+        crops.forEach((c, i) => {
+          if (i % 2 === 0) drawPlant(c.nx * W, fieldTop + 26, c.g, c.ph, c.scale * sc * 0.85, dark);
+        });
+
+        drawBullock(teamX + 76 * sc, teamY - 8 * sc, sc * 0.94, walkPhase + 1.4, "#ede6da", "#2a9d8f", true);
+        drawBullock(teamX + 64 * sc, teamY + 4 * sc, sc, walkPhase, "#faf6ef", "#e76f51", false);
+        drawFarmerAndPlough(teamX, teamY, sc, walkPhase);
+        drawDog(teamX - 88 * sc, teamY + 18 * sc, sc * 0.95, walkPhase);
+
+        const frontY = Math.min(H - 22, fieldTop + (H - fieldTop) * 0.78);
+        crops.forEach((c, i) => {
+          if (i % 2 === 1) drawPlant(c.nx * W, frontY, c.g, c.ph, c.scale * sc * 1.05, dark);
+        });
+
+        drawRainAndButterflies(dark);
+        drawParticlesAndBubbles();
+      }
+
+      let last = 0;
+      function loop(now) {
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+        last = now;
+        if (!paused) step(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      canvas.addEventListener("click", e => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const fieldTop = H * 0.62;
+        const teamX = teamNorm * W;
+        const teamY = fieldTop + Math.min(95, (H - fieldTop) * 0.34);
+
+        if (my < H * 0.45) {
+          rainBoost = 6;
+          addBubble(mx, Math.max(55, my), FARM_TXT.shower[L]);
+        } else if (Math.abs(mx - (teamX + 65)) < 85 && Math.abs(my - teamY) < 65) {
+          boostTimer = 3.5;
+          addBubble(teamX + 75, teamY - 40, FARM_TXT.moo[L]);
+          spawnSparkles(teamX + 70, teamY, 10);
+        } else if (Math.abs(mx - (teamX - 88)) < 55 && Math.abs(my - (teamY + 16)) < 50) {
+          dogJump = 1;
+          addBubble(teamX - 88, teamY - 25, FARM_TXT.woof[L]);
+        } else {
+          crops.forEach(c => { c.g = Math.min(1, c.g + 0.25); });
+          spawnSparkles(mx, my, 14);
+          addBubble(mx, my - 20, FARM_TXT.sparkle[L]);
+        }
+      });
+
+      btnPeek.addEventListener("click", () => {
+        peeking = !peeking;
+        document.body.classList.toggle("farm-peek", peeking);
+        updateButtons();
+      });
+
+      btnRain.addEventListener("click", () => {
+        rainBoost = 7;
+        addBubble(W * 0.5, H * 0.22, FARM_TXT.shower[L]);
+      });
+
+      btnPlay.addEventListener("click", () => {
+        paused = !paused;
+        updateButtons();
+      });
+
+      window.addEventListener("resize", resize);
+      resize();
+      updateButtons();
+      requestAnimationFrame(loop);
+
+      return {
+        setSeason(s) { season = s; },
+        refreshLang() { updateButtons(); }
+      };
+    })();
+
+    /* ==========================================================================
+       Main Website Logic (Languages, Seasons, Search, Calculator, Tips)
+       ========================================================================== */
+
+    function applyStatic() {
+      document.querySelectorAll("[data-t]").forEach(el => {
+        const v = UI[el.dataset.t][L];
+        if (el.hasAttribute("data-html")) el.innerHTML = v;
+        else el.textContent = v;
+      });
+      qEl.placeholder = UI.ph[L];
+      document.querySelectorAll(".lang button").forEach(b => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.lang) === L));
+      });
+      document.documentElement.lang = L === 2 ? "pa" : (L === 1 ? "hi" : "en");
+      FarmAnim.refreshLang();
+    }
+
+    function buildSeasons() {
+      seasonsEl.innerHTML = "";
+      Object.entries(data).forEach(([key, s]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "season " + s.cls;
+        b.dataset.key = key;
+        b.innerHTML = `<span class="ico">${s.ico}</span><b>${esc(s.name[L])}</b><small>${esc(s.tag[L])}</small>`;
+        b.onclick = () => { qEl.value = ""; show(key); };
+        seasonsEl.appendChild(b);
+      });
+    }
+
+    function cropCard(c, s, withTag) {
+      const main = L === 2 ? c[3] : (L === 1 ? c[2] : c[1]);
+      const other = L === 0 ? `${c[2]} · ${c[3]}` : c[1];
+      return `<button type="button" class="crop ${s.cls}" aria-expanded="false">
+        <span class="e">${c[0]}</span><b>${esc(main)}</b><span class="hi">${esc(other)}</span>
+        ${withTag ? `<span class="tag">${esc(s.name[L])}</span>` : ""}
+        <span class="tap">${esc(U2.tap[L])}</span>
+        <span class="more" hidden>
+          <span><em>${esc(U2.sow[L])}:</em> ${esc(c[4][L])}</span>
+          <span><em>${esc(U2.harv[L])}:</em> ${esc(c[5][L])}</span>
+          <span><em>${esc(U2.water[L])}:</em> ${esc(c[6][L])}</span>
+        </span>
+      </button>`;
+    }
+
+    function show(key) {
+      current = key;
+      FarmAnim.setSeason(key);
+      const s = data[key];
+      document.querySelectorAll(".season").forEach(b => b.classList.toggle("active", b.dataset.key === key));
+      panel.className = "panel " + s.cls;
+      const mons = L === 2 ? MON_PA_SHORT : (L === 1 ? MON_HI_SHORT : MON_EN);
+      const fullMons = L === 2 ? MON_PA : (L === 1 ? MON_HI : MON_EN);
+      const cal = [...s.cal].map((m, i) => `<div class="${m === "n" ? "" : m}" title="${esc(fullMons[i])}">${esc(mons[i])}</div>`).join("");
+      panel.innerHTML = `<h2>${s.ico} ${esc(s.name[L])} <small>· ${esc(s.months[L])}</small></h2>
+        <p>${esc(s.note[L])}</p>
+        <div class="facts">${s.facts.map(f => `<div class="fact"><span>${esc(f[0][L])}</span><b>${esc(f[1][L])}</b></div>`).join("")}</div>
+        <div class="cal">
+          <div class="cal-row">${cal}</div>
+          <div class="legend">
+            <span><i style="background:var(--sow)"></i>${esc(U2.sow[L])}</span>
+            <span><i style="background:var(--grow)"></i>${esc(U2.grow[L])}</span>
+            <span><i style="background:var(--harvest)"></i>${esc(U2.harv[L])}</span>
+          </div>
+        </div>
+        <div class="crops">${s.crops.map(c => cropCard(c, s, false)).join("")}</div>`;
+    }
+
+    function search(q) {
+      q = q.trim().toLowerCase();
+      if (!q) { show(current); return; }
+      document.querySelectorAll(".season").forEach(b => b.classList.remove("active"));
+      const hits = [];
+      Object.values(data).forEach(s => s.crops.forEach(c => {
+        if ((c[1] + " " + c[2] + " " + c[3]).toLowerCase().includes(q)) hits.push(cropCard(c, s, true));
+      }));
+      panel.className = "panel neutral";
+      const count = L === 2
+        ? hits.length + " ਫ਼ਸਲਾਂ ਮਿਲੀਆਂ"
+        : (L === 1 ? hits.length + " फसलें मिलीं" : hits.length + (hits.length === 1 ? " crop found" : " crops found"));
+      panel.innerHTML = `<h2>🔍 ${esc(U2.sres[L])}</h2>
+        <p>${esc(hits.length ? count : U2.none[L])}</p>
+        ${hits.length ? `<div class="crops">${hits.join("")}</div>` : ""}`;
+    }
+
+    function fmtNum(n) {
+      if (n >= 1000) return Math.round(n).toLocaleString("en-IN");
+      if (n >= 100) return String(Math.round(n));
+      if (n >= 10) return String(+n.toFixed(1));
+      return String(+n.toFixed(2));
+    }
+
+    function fmtQty(min, max, unit) {
+      if (unit === "plants") {
+        const a = Math.round(min), b = Math.round(max);
+        return (a === b ? fmtNum(a) : fmtNum(a) + " – " + fmtNum(b)) + " " + UNIT_WORD.plants[L];
+      }
+      const useG = max < 1;
+      const k = useG ? 1000 : 1;
+      const a = fmtNum(min * k), b = fmtNum(max * k);
+      let txt = (a === b ? a : a + " – " + b) + " " + UNIT_WORD[useG ? "g" : "kg"][L];
+      if (!useG && max >= 100) {
+        const qa = fmtNum(min / 100), qb = fmtNum(max / 100);
+        txt += " (" + (qa === qb ? qa : qa + " – " + qb) + " " + UNIT_WORD.quintal[L] + ")";
+      }
+      return txt;
+    }
+
+    function buildCalcOptions() {
+      const prevCrop = cropSel.value || "Wheat", prevUnit = unitSel.value || "acre";
+      cropSel.innerHTML = "";
+      unitSel.innerHTML = "";
+      Object.values(data).forEach(s => {
+        const g = document.createElement("optgroup");
+        g.label = s.name[L];
+        s.crops.filter(c => SEED[c[1]]).forEach(c => {
+          const o = document.createElement("option");
+          o.value = c[1];
+          o.textContent = L === 2 ? `${c[3]} (${c[1]})` : (L === 1 ? `${c[2]} (${c[1]})` : `${c[1]} (${c[2]})`);
+          g.appendChild(o);
+        });
+        cropSel.appendChild(g);
+      });
+      Object.entries(UNITS).forEach(([k, u]) => {
+        const o = document.createElement("option");
+        o.value = k;
+        o.textContent = u[0][L];
+        unitSel.appendChild(o);
+      });
+      cropSel.value = prevCrop;
+      unitSel.value = prevUnit;
+    }
+
+    function calc() {
+      const crop = cropSel.value;
+      const r = SEED[crop];
+      const area = parseFloat(areaIn.value);
+      if (!r) return;
+      if (!(area > 0)) {
+        resultEl.innerHTML = `<div class="lead">${esc(U2.empty[L])}</div>`;
+        return;
+      }
+      const u = UNITS[unitSel.value];
+      const sqft = area * u[1];
+      const acres = sqft / 43560;
+      let lead;
+      if (L === 2) {
+        lead = `${cropName(crop)} ਲਈ ${fmtNum(area)} ${u[0][2]} (ਲਗਭਗ ${fmtNum(sqft)} ਵਰਗ ਫੁੱਟ) ਵਿੱਚ`;
+      } else if (L === 1) {
+        lead = `${cropName(crop)} के लिए ${fmtNum(area)} ${u[0][1]} (लगभग ${fmtNum(sqft)} वर्ग फुट) में`;
+      } else {
+        lead = `For ${crop}, in ${fmtNum(area)} ${u[0][0]} (about ${fmtNum(sqft)} sq ft)`;
+      }
+      resultEl.innerHTML = `
+        <div class="lead">${esc(lead)}</div>
+        <div class="big">${esc(fmtQty(r[0] * acres, r[1] * acres, r[2]))}</div>
+        <ul>
+          <li><em>${esc(U2.perAcre[L])}</em> ${esc(fmtQty(r[0], r[1], r[2]))}</li>
+          <li><em>${esc(U2.per1000[L])}</em> ${esc(fmtQty(r[0] * 1000 / 43560, r[1] * 1000 / 43560, r[2]))}</li>
+          ${r[3] ? `<li><em>${esc(U2.heed[L])}</em> ${esc(r[3][L])}</li>` : ""}
+        </ul>
+        <div class="warn">${esc(U2.warn[L])}</div>`;
+    }
+
+    function renderTips() {
+      chipsEl.innerHTML = Object.keys(CATS).map(c =>
+        `<button type="button" class="chip${c === tipCat ? " on" : ""}" data-cat="${c}" aria-pressed="${c === tipCat}">${esc(CATS[c][L])}</button>`
+      ).join("");
+      tipGrid.innerHTML = TIPS.filter(t => tipCat === "Sab" || t[3] === tipCat)
+        .map(t => `<article class="tip"><span class="ti">${t[0]}</span><h3>${esc(t[1][L])}</h3><p>${esc(t[2][L])}</p><span class="cat">${esc(CATS[t[3]][L])}</span></article>`)
+        .join("");
+    }
+
+    function setLang(n) {
+      L = n;
+      try { localStorage.setItem("kisan-lang", String(n)); } catch (e) {}
+      applyStatic();
+      buildSeasons();
+      search(qEl.value);
+      buildCalcOptions();
+      calc();
+      renderTips();
+    }
+
+    // Event Listeners
+    document.querySelector(".lang").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (b) setLang(Number(b.dataset.lang));
+    });
+
+    qEl.addEventListener("input", () => search(qEl.value));
+
+    panel.addEventListener("click", e => {
+      const card = e.target.closest(".crop");
+      if (!card) return;
+      const more = card.querySelector(".more");
+      const open = more.hidden;
+      more.hidden = !open;
+      card.setAttribute("aria-expanded", String(open));
+      card.querySelector(".tap").textContent = open ? U2.close[L] : U2.tap[L];
+    });
+
+    chipsEl.addEventListener("click", e => {
+      const b = e.target.closest(".chip");
+      if (b) { tipCat = b.dataset.cat; renderTips(); }
+    });
+
+    [cropSel, unitSel].forEach(el => el.addEventListener("change", calc));
+    areaIn.addEventListener("input", calc);
+
+    // Initial Render
+    applyStatic();
+    buildSeasons();
+    show("summer");
+    buildCalcOptions();
+    cropSel.value = "Wheat";
+    unitSel.value = "acre";
+    calc();
+    renderTips();
+  </script>
+</body>
+</html>
+```[cite: 8, 9, 10]

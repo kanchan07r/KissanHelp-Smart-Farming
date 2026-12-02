@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KissanHelp — मेरे खेत की सेहत (Farm NDVI)</title>
+
+    <!-- Leaflet & Leaflet Draw CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"
+      crossorigin=""
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg: #f1f8f4;
+        --card: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --green: #16a34a;
+        --green-bg: #dcfce7;
+        --yellow: #ca8a04;
+        --yellow-bg: #fef9c3;
+        --red: #dc2626;
+        --red-bg: #fee2e2;
+        --border: #cbd5e1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+
+      .topbar {
+        background: #14532d;
+        color: #ffffff;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        z-index: 1200;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+      }
+
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .back-btn {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        text-decoration: none;
+        padding: 9px 14px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .topbar h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .lang-switch {
+        display: flex;
+        gap: 6px;
+      }
+
+      .lang-pill {
+        border: 2px solid rgba(255, 255, 255, 0.45);
+        background: transparent;
+        color: #fff;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .lang-pill.active {
+        background: #ffffff;
+        color: #14532d;
+        border-color: #ffffff;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 2px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      }
+
+      /* 3-Step Visual Guide */
+      .guide-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .guide-step {
+        background: #f8fafc;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 14px;
+        padding: 12px 10px;
+        text-align: center;
+      }
+
+      .guide-step .big-emoji {
+        font-size: 32px;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .guide-step strong {
+        display: block;
+        font-size: 15px;
+        color: #0f172a;
+      }
+
+      .guide-step small {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      /* Big Farmer Buttons */
+      .btn-big {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 12px 18px;
+        border-radius: 14px;
+        border: none;
+        font-size: 17px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.12s ease, opacity 0.15s ease;
+      }
+
+      .btn-big:active {
+        transform: scale(0.98);
+      }
+
+      .btn-big:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-gps {
+        background: #15803d;
+        color: #fff;
+        width: 100%;
+      }
+
+      .btn-primary {
+        background: #0f766e;
+        color: #fff;
+      }
+
+      .btn-save {
+        background: #16a34a;
+        color: #fff;
+        width: 100%;
+      }
+
+      .btn-outline {
+        background: #f8fafc;
+        color: #0f172a;
+        border: 2px solid #94a3b8;
+      }
+
+      .btn-outline.active {
+        background: #dcfce7;
+        border-color: #16a34a;
+        color: #14532d;
+      }
+
+      .search-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        position: relative;
+      }
+
+      .input-lg {
+        flex: 1;
+        min-height: 52px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 2px solid #94a3b8;
+        font-size: 16px;
+        background: #fff;
+      }
+
+      .suggest-dropdown {
+        display: none;
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 2px solid #94a3b8;
+        border-radius: 12px;
+        z-index: 1500;
+        max-height: 220px;
+        overflow-y: auto;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+      }
+
+      .suggest-item {
+        padding: 12px 14px;
+        font-size: 15px;
+        border-bottom: 1px solid #e2e8f0;
+        cursor: pointer;
+      }
+
+      .suggest-item:hover {
+        background: #dcfce7;
+      }
+
+      .mode-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .acre-pills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        align-items: center;
+      }
+
+      .acre-btn {
+        min-height: 46px;
+        padding: 8px 16px;
+        border-radius: 12px;
+        border: 2px solid #16a34a;
+        background: #fff;
+        color: #14532d;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .acre-btn.active {
+        background: #16a34a;
+        color: #fff;
+      }
+
+      #fieldMap {
+        width: 100%;
+        height: 360px;
+        border-radius: 14px;
+        border: 2px solid #94a3b8;
+        margin-top: 12px;
+        z-index: 1;
+      }
+
+      .area-badge {
+        margin-top: 10px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #ecfdf5;
+        border: 1.5px solid #6ee7b7;
+        font-size: 16px;
+        font-weight: 700;
+        color: #065f46;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .save-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      /* Saved Fields Bar */
+      .saved-fields-list {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+
+      .field-chip {
+        min-height: 46px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 2px solid #cbd5e1;
+        background: #f8fafc;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .field-chip.active {
+        background: #14532d;
+        color: #fff;
+        border-color: #14532d;
+      }
+
+      /* Hero Result Card */
+      .result-hero {
+        border-radius: 18px;
+        padding: 20px;
+        text-align: center;
+        border: 3px solid #cbd5e1;
+        background: #f8fafc;
+      }
+
+      .result-hero.green {
+        background: var(--green-bg);
+        border-color: var(--green);
+        color: #14532d;
+      }
+
+      .result-hero.yellow {
+        background: var(--yellow-bg);
+        border-color: var(--yellow);
+        color: #713f12;
+      }
+
+      .result-hero.red {
+        background: var(--red-bg);
+        border-color: var(--red);
+        color: #7f1d1d;
+      }
+
+      .face-icon {
+        font-size: 62px;
+        line-height: 1.1;
+      }
+
+      .headline-hi {
+        font-size: 26px;
+        font-weight: 900;
+        margin: 8px 0 4px;
+      }
+
+      .trend-pill {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        font-size: 15px;
+        font-weight: 800;
+        margin-top: 6px;
+      }
+
+      .tech-row {
+        margin-top: 12px;
+        font-size: 13.5px;
+        color: #334155;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .what-btn {
+        background: #ffffff;
+        border: 1.5px solid #64748b;
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .what-box {
+        display: none;
+        margin-top: 10px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 14.5px;
+        border: 1px solid #94a3b8;
+      }
+
+      /* Voice Section */
+      .voice-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .btn-listen {
+        background: #1d4ed8;
+        color: #fff;
+      }
+
+      .btn-ask {
+        background: #7c3aed;
+        color: #fff;
+      }
+
+      .voice-subcontrols {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn-sm {
+        min-height: 42px;
+        padding: 6px 14px;
+        border-radius: 10px;
+        border: 1.5px solid #94a3b8;
+        background: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .transcript-box {
+        margin-top: 12px;
+        padding: 14px;
+        border-radius: 14px;
+        background: #f8fafc;
+        border: 2px solid #cbd5e1;
+        font-size: 16px;
+        color: #0f172a;
+      }
+
+      /* Category Bars */
+      .bar-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .bar-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 15.5px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .bar-track {
+        height: 14px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        width: 0%;
+        transition: width 0.35s ease;
+      }
+
+      .banner-alert {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .banner-warn {
+        background: #fef3c7;
+        border: 1.5px solid #f59e0b;
+        color: #78350f;
+      }
+
+      .banner-danger {
+        background: #fee2e2;
+        border: 2px solid #dc2626;
+        color: #7f1d1d;
+      }
+
+      .banner-info {
+        background: #e0f2fe;
+        border: 1.5px solid #0284c7;
+        color: #0c4a6e;
+      }
+
+      .disease-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: #0f766e;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 15.5px;
+      }
+
+      @media (max-width: 640px) {
+        .guide-grid,
+        .mode-row,
+        .save-grid,
+        .voice-actions {
+          grid-template-columns: 1fr;
+        }
+        #fieldMap {
+          height: 310px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="index.html" class="back-btn" id="backHomeLink">← होम</a>
+        <h1 id="pageTitle">🛰️ मेरे खेत की सेहत</h1>
+      </div>
+
+      <div class="lang-switch">
+        <button type="button" class="lang-pill active" id="langHiBtn" onclick="setFarmLang('hi')">
+          🇮🇳 हिंदी
+        </button>
+        <button type="button" class="lang-pill" id="langEnBtn" onclick="setFarmLang('en')">
+          🇬🇧 English
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Offline / Status Banner -->
+      <div id="offlineBanner" class="banner-alert banner-warn" style="display: none;">
+        <span>📶</span>
+        <span id="offlineBannerTxt">इंटरनेट धीमा या बंद है — आपके खेत का पिछला सुरक्षित परिणाम दिखाया जा रहा है।</span>
+      </div>
+
+      <!-- 3-Step Visual How-To Guide -->
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <strong style="font-size: 18px;" id="guideHeading">📖 पहली बार उपयोग? सिर्फ़ 3 आसान कदम:</strong>
+          <button type="button" class="btn-sm" onclick="loadNalagarhSample()" id="sampleNalagarhBtn">
+            🧪 नालागढ़ डेमो खेत
+          </button>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-step">
+            <span class="big-emoji">📍</span>
+            <strong id="step1Title">1. अपनी जगह चुनें</strong>
+            <small id="step1Desc">GPS बटन दबाएं या गांव का नाम लिखें</small>
+          </div>
+          <div class="guide-step">
+            <span class="big-emoji">🟩</span>
+            <strong id="step2Title">2. खेत का निशान लगाएं</strong>
+            <small id="step2Desc">1/2/5 एकड़ बॉक्स खिसकाएं या कोने चुनें</small>
+          </div>
+          <div class="guide-step">
+            <span class="big-emoji">🔊</span>
+            <strong id="step3Title">3. फसल की सेहत सुनें</strong>
+            <small id="step3Desc">"सुनिए" दबाएं और आसान हिंदी में सलाह जानें</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saved Fields Selector -->
+      <!-- Saved Fields Selector -->
+      <section class="card" id="savedFieldsCard">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <strong style="font-size: 17px;" id="savedFieldsHeading">🌾 मेरे सहेजे गए खेत (My Fields)</strong>
+          <button type="button" class="btn-sm" onclick="startNewField()" id="newFieldBtn">
+            ➕ नया खेत जोड़ें
+          </button>
+        </div>
+        <div class="saved-fields-list" id="savedFieldsList">
+          <small style="color: #64748b;">अभी कोई खेत सहेजा नहीं गया है। नीचे अपना पहला खेत जोड़ें।</small>
+        </div>
+      </section>
+
+      <!-- Step 1 & 2: Map + Field Marking -->
+      <section class="card">
+        <button type="button" class="btn-big btn-gps" id="gpsBtn" onclick="useMyCurrentLocation()">
+          <i class="fas fa-location-arrow"></i>
+          <span id="gpsBtnTxt">मेरी लोकेशन का उपयोग करें</span>
+        </button>
+
+        <div id="gpsStatusMsg" class="banner-alert banner-info" style="display: none;">
+          <span>ℹ️</span>
+          <span id="gpsStatusTxt"></span>
+        </div>
+
+        <!-- Village / Town Search -->
+        <div class="search-row">
+          <input
+            type="text"
+            id="placeSearchInput"
+            class="input-lg"
+            autocomplete="off"
+            placeholder="गांव, कस्बा या शहर खोजें (जैसे: नालागढ़, मोहाली)..."
+            oninput="onPlaceSearchInput()"
+            onkeydown="if (event.key === 'Enter') searchPlaceOnMap();"
+          />
+          <button type="button" class="btn-big btn-primary" onclick="searchPlaceOnMap()" id="searchMapBtn">
+            🔍 खोजें
+          </button>
+          <div id="placeSuggestBox" class="suggest-dropdown"></div>
+        </div>
+
+        <!-- Two Easy Ways to Mark Field -->
+        <div class="mode-row">
+          <button
+            type="button"
+            class="btn-big btn-outline active"
+            id="modePresetBtn"
+            onclick="setDrawMode('preset')"
+          >
+            ⬜ आसान बॉक्स (1 / 2 / 5 एकड़)
+          </button>
+          <button
+            type="button"
+            class="btn-big btn-outline"
+            id="modePolygonBtn"
+            onclick="setDrawMode('polygon')"
+          >
+            ✏️ कोने चुनें (Polygon)
+          </button>
+        </div>
+
+        <!-- Preset Acre Selector -->
+        <div class="acre-pills" id="presetControls">
+          <span style="font-weight: 700; font-size: 15px;" id="acreSizeLbl">खेत का आकार चुनें:</span>
+          <button type="button" class="acre-btn active" data-acres="1" onclick="placeAcreBox(1, this)">
+            1 एकड़
+          </button>
+          <button type="button" class="acre-btn" data-acres="2" onclick="placeAcreBox(2, this)">
+            2 एकड़
+          </button>
+          <button type="button" class="acre-btn" data-acres="5" onclick="placeAcreBox(5, this)">
+            5 एकड़
+          </button>
+          <small style="color: #475569; width: 100%;" id="dragHintTxt">
+            💡 हरे चौकोर बॉक्स को पकड़कर अपने खेत के ऊपर खिसकाएं, या कोनों से आकार बदलें।
+          </small>
+        </div>
+
+        <!-- Polygon Helper Note -->
+        <div id="polygonControls" style="display: none; margin-top: 10px; font-size: 14.5px; color: #0f766e; font-weight: 700;">
+          ✏️ नक्शे पर अपने खेत के चारों कोनों पर एक-एक बार टैप करें, और आखिरी बिंदु पर दोबारा टैप करके पूरा करें।
+        </div>
+
+        <!-- Satellite Map -->
+        <div id="fieldMap"></div>
+
+        <!-- Calculated Field Area -->
+        <div class="area-badge">
+          <span id="areaAcresLbl">📐 खेत का क्षेत्रफल: 1.00 एकड़</span>
+          <span id="areaHectaresLbl">(0.40 हेक्टेयर)</span>
+        </div>
+
+        <!-- Save My Field Form -->
+        <div class="save-grid">
+          <input
+            type="text"
+            id="fieldNameInput"
+            class="input-lg"
+            placeholder="खेत का नाम (जैसे: नहर वाला खेत)"
+            value="मेरा मुख्य खेत"
+          />
+          <select id="cropTypeInput" class="input-lg">
+            <option value="गेहूँ (Wheat)">🌾 गेहूँ (Wheat)</option>
+            <option value="धान (Paddy)">🌱 धान (Paddy)</option>
+            <option value="मक्का (Maize)">🌽 मक्का (Maize)</option>
+            <option value="सब्ज़ियाँ (Vegetables)">🥬 सब्ज़ियाँ (Vegetables)</option>
+            <option value="सरसों (Mustard)">🌼 सरसों (Mustard)</option>
+            <option value="गन्ना (Sugarcane)">🎋 गन्ना (Sugarcane)</option>
+            <option value="अन्य फसल (Other Crop)">🌿 अन्य फसल (Other)</option>
+          </select>
+        </div>
+
+        <button
+          type="button"
+          class="btn-big btn-save"
+          style="margin-top: 12px;"
+          id="saveAndCheckBtn"
+          onclick="saveAndAnalyzeField()"
+        >
+          💾 मेरा खेत सहेजें और सेहत जांचें
+        </button>
+      </section>
+
+      <!-- Step 3: Plain-Hindi Farmer Results & Voice Assistant -->
+      <section class="card" id="resultSection">
+        <!-- Sharp Drop Alert -->
+        <div id="sharpDropBanner" class="banner-alert banner-danger" style="display: none; margin-bottom: 12px;">
+          <span>🚨</span>
+          <span id="sharpDropTxt"></span>
+        </div>
+
+        <!-- Main Color-Coded Face + Headline -->
+        <div class="result-hero" id="resultHeroCard">
+          <div class="face-icon" id="resultFaceIcon">🌱</div>
+          <div class="headline-hi" id="resultHeadline">ऊपर अपना खेत चुनें या सहेजें</div>
+          <div style="font-size: 15px; font-weight: 600;" id="resultMetaLine">
+            सैटेलाइट पास: --
+          </div>
+          <div class="trend-pill" id="resultTrendPill" style="display: none;"></div>
+
+          <div class="tech-row">
+            <span id="techScoreSmall">तकनीकी हरियाली स्कोर: --</span>
+            <button type="button" class="what-btn" onclick="toggleWhatIsThis()" id="whatBtn">
+              यह क्या है?
+            </button>
+          </div>
+
+          <div class="what-box" id="whatBox">
+            सैटेलाइट ऊपर से यह नापता है कि आपके खेत के पौधे कितने हरे और ताकतवर हैं। ज़्यादा स्कोर का मतलब है घनी और स्वस्थ फसल, और कम स्कोर का मतलब है कि उस हिस्से में पानी, खाद या जांच की ज़रूरत हो सकती है।
+          </div>
+        </div>
+
+        <!-- Voice Buttons: सुनिए (Listen) & पूछिए (Ask) -->
+        <div class="voice-actions">
+          <button type="button" class="btn-big btn-listen" id="listenBtn" onclick="speakFieldExplanation()">
+            🔊 सुनिए
+          </button>
+          <button type="button" class="btn-big btn-ask" id="askMicBtn" onclick="startVoiceQuestion()">
+            🎤 पूछिए
+          </button>
+        </div>
+
+        <div class="voice-subcontrols">
+          <button type="button" class="btn-sm" onclick="pauseOrResumeSpeech()" id="pauseSpeechBtn">
+            ⏸️ रोकें / फिर चलाएं
+          </button>
+          <button type="button" class="btn-sm" onclick="stopSpeech()" id="stopSpeechBtn">
+            ⏹️ बंद करें
+          </button>
+        </div>
+
+        <!-- Manual Question Input (for devices where mic is blocked) -->
+        <div class="search-row" style="margin-top: 10px;">
+          <input
+            type="text"
+            id="manualQuestionInput"
+            class="input-lg"
+            placeholder="या यहाँ सवाल लिखें (जैसे: मेरा स्कोर कम क्यों है?)"
+            onkeydown="if (event.key === 'Enter') askTextQuestion();"
+          />
+          <button type="button" class="btn-big btn-primary" onclick="askTextQuestion()" id="askSendBtn">
+            सवाल पूछें
+          </button>
+        </div>
+
+        <!-- Live Transcript Box -->
+        <div class="transcript-box" id="voiceTranscriptBox">
+          🗣️ <strong>आवाज़ विवरण:</strong> "सुनिए" दबाकर अपने खेत की पूरी जानकारी सरल हिंदी में सुनें, या "पूछिए" दबाकर अपना सवाल बोलें।
+        </div>
+
+        <!-- Weak Area Guidance + Field Breakdown -->
+        <div style="margin-top: 16px;">
+          <strong style="font-size: 17px;" id="breakdownHeading">📊 आपके खेत के हिस्सों की स्थिति</strong>
+
+          <div class="banner-alert banner-warn" id="weakZoneCallout" style="margin-top: 10px;">
+            <span>📍</span>
+            <span id="weakZoneTxt">खेत के इस हिस्से में ध्यान दें: अभी जांच बाकी है।</span>
+          </div>
+
+          <div class="bar-group">
+            <div>
+              <div class="bar-label">
+                <span>🟢 स्वस्थ हरा हिस्सा (Healthy)</span>
+                <span id="healthyPctLbl">--%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="healthyBarFill" style="background: #16a34a;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="bar-label">
+                <span>🟡 हल्की / मध्यम फसल (Moderate)</span>
+                <span id="moderatePctLbl">--%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="moderateBarFill" style="background: #eab308;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="bar-label">
+                <span>🔴 कमज़ोर या खाली हिस्सा (Stressed / Bare)</span>
+                <span id="stressedPctLbl">--%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="stressedBarFill" style="background: #dc2626;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weather + Irrigation Advice -->
+          <div class="banner-alert banner-info" id="weatherAdviceBanner" style="margin-top: 14px;">
+            <span>🌦️</span>
+            <span id="weatherAdviceTxt">मौसम की जानकारी लोड हो रही है...</span>
+          </div>
+
+          <!-- Cloud / Age & Small Field Honest Notes -->
+          <div id="imageNoteBanner" class="banner-alert banner-warn" style="display: none;">
+            <span>☁️</span>
+            <span id="imageNoteTxt"></span>
+          </div>
+
+          <div id="smallFieldNoteBanner" class="banner-alert banner-info" style="display: none;">
+            <span>📏</span>
+            <span id="smallFieldNoteTxt"></span>
+          </div>
+
+          <!-- Link to Existing Plant Disease Detector -->
+          <a
+            href="https://kissanapp-diasease-fjzs9hkpjqxhsnjyxhzrgt.streamlit.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="disease-cta"
+            id="diseaseDetectorLink"
+          >
+            🍃 पत्ती की फोटो से रोग पहचानें (Plant Disease Detector)
+          </a>
+        </div>
+      </section>
+
+      <!-- Weekly Progress Chart -->
+      <section class="card">
+        <strong style="font-size: 17px;" id="historyChartHeading">📈 पिछले हफ्तों की प्रगति (Progress Over Weeks)</strong>
+        <p style="margin: 4px 0 12px; font-size: 14px; color: #475569;" id="historyChartSub">
+          देखें कि सिंचाई या खाद डालने के बाद आपके खेत की सेहत में कितना सुधार हुआ।
+        </p>
+        <div style="position: relative; width: 100%; height: 240px;">
+          <canvas id="fieldHistoryChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js" crossorigin=""></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script src="js/farm-ndvi.js"></script>
+  </body>
+</html>
