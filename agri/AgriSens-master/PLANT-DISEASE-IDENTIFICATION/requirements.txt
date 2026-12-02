@@ -1,3 +1,8 @@
 streamlit
 tensorflow-cpu
 Pillow
+fastapi
+uvicorn[standard]
+earthengine-api
+httpx
+pydantic

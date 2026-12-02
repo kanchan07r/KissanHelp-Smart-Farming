@@ -1,5 +1,5 @@
 # cd "C:\Users\ASUS\Downloads\agri\agri\AgriSens-master\AgriSens-web-app\satellite-ndvi"
-#uvicorn app:app --reload --port 8000
+# uvicorn app:app --reload --port 8000
 
 import asyncio
 import datetime
@@ -16,6 +16,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 GEE_PROJECT_ID = os.getenv("GEE_PROJECT_ID", "kissanhelp-ndvi-516011")
+GEE_SERVICE_ACCOUNT = os.getenv("GEE_SERVICE_ACCOUNT", "").strip()
+GEE_PRIVATE_KEY_JSON = os.getenv("GEE_PRIVATE_KEY_JSON", "").strip()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
@@ -25,12 +27,24 @@ STORE_PATH = Path(__file__).resolve().parent / "data" / "farm_ndvi_store.json"
 STORE_PATH.parent.mkdir(parents=True, exist_ok=True)
 STORE_LOCK = asyncio.Lock()
 
-try:
-    ee.Initialize(project=GEE_PROJECT_ID)
-    GEE_READY = True
-except Exception as gee_err:
-    print(f"[WARNING] Google Earth Engine not initialized: {gee_err}")
-    GEE_READY = False
+
+def _init_gee() -> bool:
+    try:
+        if GEE_SERVICE_ACCOUNT and GEE_PRIVATE_KEY_JSON:
+            key_info = json.loads(GEE_PRIVATE_KEY_JSON)
+            key_path = Path("/tmp/gee_service_account.json")
+            key_path.write_text(json.dumps(key_info), encoding="utf-8")
+            credentials = ee.ServiceAccountCredentials(GEE_SERVICE_ACCOUNT, str(key_path))
+            ee.Initialize(credentials=credentials, project=GEE_PROJECT_ID)
+        else:
+            ee.Initialize(project=GEE_PROJECT_ID)
+        return True
+    except Exception as gee_err:
+        print(f"[WARNING] Google Earth Engine not initialized: {gee_err}")
+        return False
+
+
+GEE_READY = _init_gee()
 
 app = FastAPI(title="KissanHelp Farm-Level Satellite NDVI API")
 
@@ -120,6 +134,18 @@ def _normalize_ring(coords: List[List[float]]) -> List[List[float]]:
     if cleaned[0] != cleaned[-1]:
         cleaned.append(cleaned[0])
     return cleaned
+
+
+@app.get("/")
+async def root():
+    return {
+        "service": "KissanHelp Farm-Level Satellite NDVI API",
+        "status": "running",
+        "project": GEE_PROJECT_ID,
+        "gee_ready": GEE_READY,
+        "docs": "/docs",
+        "health": "/health",
+    }
 
 
 @app.get("/health")
@@ -574,7 +600,7 @@ async def compute_field_ndvi(req: FieldNDVIRequest):
     if not GEE_READY:
         raise HTTPException(
             status_code=500,
-            detail="Google Earth Engine is not initialized for project kissanhelp-ndvi-516011.",
+            detail=f"Google Earth Engine is not initialized for project {GEE_PROJECT_ID}.",
         )
 
     try:
